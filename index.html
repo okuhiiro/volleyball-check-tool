@@ -377,7 +377,7 @@
           <li>座標：xは左エンドライン <b>70</b>・ネット <b>480</b>・右エンドライン <b>890</b>（ネット〜エンドライン410単位＝9m、1単位≒2.2cm）。サーバーはエンドラインの20単位後方、ネットから <b>430</b> 単位の位置に立ちます。</li>
           <li>高さ h：地面を <b>0</b> として上向きが正です（下の図）。選手の足元は <b>h=0</b>、ネットのてっぺんは <b>h=134</b> です。内部の保持もこの h で行い、x・z と同じ単位で表します。</li>
           <li>z（奥行き）：コートを上から見たときの奥行きです。xと同じ単位で表し、奥のサイドラインが <b>z=−410</b>、コート中央が <b>z=0</b>、手前のサイドラインが <b>z=+410</b> です（下の図）。サーバー（赤5番・赤3番共通）の立ち位置・トス・打点は <b>z=270.6</b> 固定で、落下予定点の奥行きは通常 <b>±319.8</b> 以内、ロングミスのときは <b>±369</b> まで広がり、サイドミスのときはサイドラインの外 <b>|z| = 430.5〜512.5</b> に決まります。</li>
-          <li>vy（上下速度）：ボールの上下の速度で、単位は <b>単位／フレーム</b>（60FPS基準）です。hが上向き正のため、<b>正が上昇・負が下降</b> です。打った後は毎フレーム重力 <b>0.21</b> が vy から引かれるので、vyは打撃時の正の値から減り続け、頂点で <b>0</b> を通り、落下時は負の値になります（下の図）。目安は通常サーブが打撃時 約<b>+4.7〜+5.7</b> → 落下時 約<b>−8.4〜−9.0</b> です。</li>
+          <li>vy（上下速度）：ボールの上下の速度で、単位は <b>単位／フレーム</b>（60FPS基準）です。hが上向き正のため、<b>正が上昇・負が下降</b> です。打った後は毎フレーム重力 <b>0.21</b> が vy から引かれるので、vyは打撃時の正の値から減り続け、頂点で <b>0</b> を通り、落下時は負の値になります（下の図）。目安は通常サーブが打撃時 約<b>+4.4〜+5.7</b> → 落下時 約<b>−7.4〜−9.0</b> です。</li>
         </ul>
         <figure class="coord-fig">
           <svg viewBox="0 0 560 220" role="img" aria-label="コートを横から見た模式図。x軸は左から右へ増え、左エンドラインがx=70、ネットがx=480、右エンドラインがx=890で、コートの幅は820単位。ネットからエンドラインまでは410単位であることを示す。内部座標の原点x=0と、右端のx=960の位置も示す。">
@@ -478,7 +478,7 @@
           <figcaption>コートを上から見た模式図で、奥行き z の数え方です。zはxと同じ単位で表し、奥のサイドラインが −410、中央が 0、手前のサイドラインが +410 です。サーバー（赤5番・赤3番共通）は手前寄りの z=270.6 に固定で立ち、トス・打点も同じ z です。落下予定点の奥行きは通常 ±319.8 以内で決まり、ロングミスのときは ±369 まで広がり、サイドミスのときはサイドラインの外 |z| = 430.5〜512.5 になります。コート内かどうかの判定も |z| ≤ 410 で行います。</figcaption>
         </figure>
         <figure class="coord-fig">
-          <svg viewBox="0 0 560 310" role="img" aria-label="ボールの軌道を横から見た模式図。上下速度vyは打撃時に正で上昇し、毎フレーム重力0.21が引かれて減り、頂点で0になり、落下時は負になる。通常サーブは打撃時約プラス4.7からプラス5.7、落下時約マイナス8.4からマイナス9.0であることを示す。">
+          <svg viewBox="0 0 560 310" role="img" aria-label="ボールの軌道を横から見た模式図。上下速度vyは打撃時に正で上昇し、毎フレーム重力0.21が引かれて減り、頂点で0になり、落下時は負になる。通常サーブは打撃時約プラス4.4からプラス5.7、落下時約マイナス7.4からマイナス9.0であることを示す。">
             <path d="M 88 168 Q 280 10 462 228" fill="none" class="ln-dash" />
             <line class="ln-ground" x1="30" y1="244" x2="530" y2="244" />
             <line class="ln-mesh" x1="266" y1="196" x2="294" y2="196" />
@@ -498,12 +498,12 @@
             <polygon class="arrow" points="455,197 469,197 462,210" />
             <text class="t-ink" x="88" y="88" font-size="13.5" text-anchor="middle">打撃</text>
             <text class="t-acc" x="88" y="52" font-size="12.5" text-anchor="middle">vy 正 ＝ 上昇</text>
-            <text class="t-mut" x="30" y="205" font-size="12">通常 約+4.7〜+5.7</text>
+            <text class="t-mut" x="30" y="205" font-size="12">通常 約+4.4〜+5.7</text>
             <text class="t-ink" x="280" y="78" font-size="13.5" text-anchor="middle">頂点</text>
             <text class="t-acc" x="280" y="132" font-size="12.5" text-anchor="middle">vy ≒ 0</text>
             <text class="t-ink" x="462" y="160" font-size="13.5" text-anchor="middle">落下</text>
             <text class="t-acc" x="462" y="178" font-size="12.5" text-anchor="middle">vy 負 ＝ 下降</text>
-            <text class="t-mut" x="462" y="268" font-size="12" text-anchor="middle">通常 約−8.4〜−9.0</text>
+            <text class="t-mut" x="462" y="268" font-size="12" text-anchor="middle">通常 約−7.4〜−9.0</text>
             <text class="t-ink" x="175" y="150" font-size="12.5" text-anchor="middle">毎フレーム vy に −0.21（重力）</text>
             <text class="t-mut" x="175" y="168" font-size="11.5" text-anchor="middle">→ vy は減り続ける</text>
           </svg>
@@ -522,7 +522,7 @@
         <ul>
           <li>狙い：通常サーブはネットから <b>285〜392</b> 単位先。奥行きは中央 <b>±319.8</b>。落下点は打つ瞬間に決まり、ボールは重力 <b>0.21</b> の放物線でそこへ飛びます（ネットに当たると予定どおりには落ちません）。</li>
           <li>ミス率：よわい <b>13%</b>／ふつう <b>7%</b>／つよい <b>3.5%</b>。ミスの内訳は45%がロング（ネットから425〜475単位先）、40%がネット方向への短い球、15%がサイドです。</li>
-          <li>サイドアウト：ミスの15%はサイドの球で、落下点の奥行きはサイドラインの外 <b>|z| = 430.5〜512.5</b>（符号はランダム）に決まり、x方向は通常の狙いの範囲（ネットから285〜392単位先）のままです。着地時に「アウト（サイド）」と判定され、集計ではアウトに含まれます。ネットを横切る時点では z はまだサイドラインの内側付近（最大でも約410）にあるため、アンテナ外ではなく着地でサイドアウトになります。</li>
+          <li>サイドアウト：ミスの15%はサイドの球で、落下点の奥行きはサイドラインの外 <b>|z| = 430.5〜512.5</b>（符号はランダム）に決まり、x方向は通常の狙いの範囲（ネットから285〜392単位先）のままです。着地時に「アウト（サイド）」と判定され、集計ではアウトに含まれます。サイドの球はアンテナの判定から除いているため、ネットを横切る時点でアンテナ外にはならず（その時点の z は最大でも約418で、サイドラインを少し超える場合があります）、着地でサイドアウトになります。</li>
         </ul>
         <h3>ボールの飛行時間と時間の基準</h3>
         <ul>
@@ -697,7 +697,7 @@
               </div>
               <span class="scale-note">等倍のみのため切り替えできません</span>
             </div>
-            <img src="assets/red5-wait-ball-check.png" width="960" height="1536" loading="lazy" alt="赤5番の構え1コマ目の印付き画像。両手の手のひらに赤い丸、構えのボールの中心と描画範囲に青い丸、足元アンカーに緑の十字が付いている。" />
+            <img src="assets/red5-wait-ball-check.png" width="960" height="1536" loading="lazy" alt="赤5番の構え1コマ目の印付き画像。両手の手のひらに赤い丸、構えのボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
             <figcaption>ボールの中心（両手の中点）：セル座標 <b>(213 px, 255 px)</b>／足元アンカー <b>(160 px, 504 px)</b> から前方 <b>15.1</b>・高さ <b>70.8</b></figcaption>
           </figure>
           <figure class="wait-ball-fig">
@@ -711,21 +711,21 @@
               <span class="scale-note">足元アンカー固定</span>
             </div>
             <div class="wait-scale-frame is-scaled" id="waitRed3Frame">
-              <img src="assets/red3-wait-ball-check.png" width="640" height="1024" loading="lazy" alt="赤3番の構え1コマ目の印付き画像。両手の手のひらに赤い丸、構えのボールの中心と描画範囲に青い丸、足元アンカーに緑の十字が付いている。" />
+              <img src="assets/red3-wait-ball-check.png" width="640" height="1024" loading="lazy" alt="赤3番の構え1コマ目の印付き画像。両手の手のひらに赤い丸、構えのボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
             </div>
             <figcaption id="waitRed3Caption">ボールの中心（両手の中点）：セル座標 <b data-wait-cell>(201 px, 228 px)</b>／足元アンカー <b>(160 px, 504 px)</b> から前方 <b data-wait-fwd>11.7</b>・高さ <b data-wait-h>78.6</b></figcaption>
           </figure>
         </div>
         <ul class="wait-ball-legend" aria-label="印付き画像の印の意味">
           <li><span class="mk mk-red" aria-hidden="true"></span>赤丸：両手の手のひらの中心</li>
-          <li><span class="mk mk-blue" aria-hidden="true"></span>青丸：構えのボールの中心と描画範囲（ボールの大きさ）</li>
+          <li><span class="mk mk-blue" aria-hidden="true"></span>青丸：構えのボールの中心の位置（丸は位置の印で、ボールの大きさではありません）</li>
           <li><span class="mk mk-cross" aria-hidden="true">＋</span>緑十字：足元アンカー (160 px, 504 px)</li>
         </ul>
         <h3>打点</h3>
         <ul>
           <li>打点は、サーブを打つ瞬間に、手のひらがボールに当たる位置のことです。</li>
           <li>打撃のコマはコマ2です（コマ番号は0始まりで、コマ0＝構え、コマ1＝トス、コマ2＝打撃、コマ3＝フォロースルー保持）。打点はコマ2の手のひらの位置で測ります。</li>
-          <li>打点の決め方：サーブは指先ではなく手のひらで打つため、打点は手のひら基準です。打撃コマの手のひらの位置をセル座標で実測し、ボール中心＝手のひらから腕の延長方向へ「描画半径」分先に置きます。描画半径はボール半径 <b>15</b> × カメラ倍率 <b>0.54</b> ≒ <b>8.1</b> 単位で、物理半径15をそのまま使うと描画との差（約 <b>7</b> 単位）だけボールが手から離れて見えます。</li>
+          <li>打点の決め方：サーブは指先ではなく手のひらで打つため、打点は手のひら基準です。打撃コマの手のひらの位置をセル座標で実測し、ボール中心＝手のひらから腕の延長方向へ約 <b>8</b> セルpx（約 <b>2.3</b> 単位）先に置きます。画面で描かれるボールの半径は約28.5セルpx（ボール半径 <b>15</b> × カメラ倍率 <b>0.54</b> ≒ <b>8.1</b> 単位）あるため、打撃の瞬間はボールが手を覆う形になります。</li>
           <li>構えの表示：構え中・戻り（ウォークバック）・着地保持が終わった後などは、通常サーブの構えコマ（コマ0）を表示します。構え中のボール描画（両手の位置にプログラムで描く）も構えコマ基準です。</li>
         </ul>
         <div class="wait-ball-grid">
@@ -738,7 +738,7 @@
               </div>
               <span class="scale-note">等倍のみのため切り替えできません</span>
             </div>
-            <img src="assets/red5-hitpoint-check.png" width="960" height="1536" loading="lazy" alt="赤5番の打撃コマ（コマ2）の印付き画像。打つ手の手のひらに赤い丸、ボールの中心と描画範囲に青い丸、足元アンカーに緑の十字が付いている。" />
+            <img src="assets/red5-hitpoint-check.png" width="960" height="1536" loading="lazy" alt="赤5番の打撃コマ（コマ2）の印付き画像。打つ手の手のひらに赤い丸、ボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
             <figcaption>手のひらの中心：セル座標 <b>(117 px, 39 px)</b>／打点（ボールの中心）：足元アンカー <b>(160 px, 504 px)</b> から前方 <b>−12.2</b>・高さ <b>134.6</b></figcaption>
           </figure>
           <figure class="wait-ball-fig">
@@ -752,14 +752,14 @@
               <span class="scale-note">足元アンカー固定</span>
             </div>
             <div class="wait-scale-frame is-scaled" id="hitRed3Frame">
-              <img src="assets/red3-hitpoint-check.png" width="640" height="1024" loading="lazy" alt="赤3番の打撃コマ（コマ2）の印付き画像。打つ手の手のひらに赤い丸、ボールの中心と描画範囲に青い丸、足元アンカーに緑の十字が付いている。" />
+              <img src="assets/red3-hitpoint-check.png" width="640" height="1024" loading="lazy" alt="赤3番の打撃コマ（コマ2）の印付き画像。打つ手の手のひらに赤い丸、ボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
             </div>
             <figcaption id="hitRed3Caption">手のひらの中心：セル座標 <b data-hit-cell>(215 px, 1 px)</b>／打点（ボールの中心）：足元アンカー <b>(160 px, 504 px)</b> から前方 <b data-hit-fwd>15.7</b>・高さ <b data-hit-h>145.4</b></figcaption>
           </figure>
         </div>
         <ul class="wait-ball-legend" aria-label="印付き画像の印の意味">
           <li><span class="mk mk-red" aria-hidden="true"></span>赤丸：手のひらの中心</li>
-          <li><span class="mk mk-blue" aria-hidden="true"></span>青丸：ボールの中心と描画範囲（ボールの大きさ）</li>
+          <li><span class="mk mk-blue" aria-hidden="true"></span>青丸：ボールの中心の位置（丸は位置の印で、ボールの大きさではありません）</li>
           <li><span class="mk mk-cross" aria-hidden="true">＋</span>緑十字：足元アンカー (160 px, 504 px)</li>
         </ul>
       </section>
@@ -776,7 +776,7 @@
         <h2 tabindex="0" role="button" aria-expanded="false">サウンド<span class="collapse-mark" aria-hidden="true">▸</span></h2>
         <h3>効果音</h3>
         <ul>
-          <li>効果音は単音ビープです：通常サーブは打球音で、バウンド・ネットも同じ音色・音量です。トスの音はありません。</li>
+          <li>効果音は単音ビープです。打球（210→70Hz・0.12秒・音量0.18、サイン波）、バウンド（160→90Hz・0.09秒・音量0.09、サイン波）、ネット（120→80Hz・0.10秒・音量0.05、矩形波）で、高さ・長さ・音量がそれぞれ違い、ネットは波形も違います。トスの音はありません。</li>
         </ul>
       </section>
 
@@ -804,7 +804,7 @@ var DIFFS = {
 };
 /* A案：TVメイン・高所（試作ゲームの本命視点） */
 var cam = { baseY:400, depthY:96, scaleBase:0.88, scaleZ:0.20,
-            xfBase:0.94, xfZ:0.13, follow:0.55, profile:0, ballScale:0.54,
+            xfBase:0.94, xfZ:0.13, ballScale:0.54,
             boardTop:146, boardBot:192, signW:232, signY:26, signH:42, crowdRows:8 };
 var reduceMotion = !!(window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1094,7 +1094,7 @@ var SERVE_X = NET_X - 430;   // 50: end line is 70, 20 units behind it
 var SERVE_Z = 270.6;       // position 1 (back right) depth, in the same units as x (0.66 x 410)
 var player = {
   x:SERVE_X, z:SERVE_Z, h:0, vx:0, vy:0, grounded:true,
-  swing:0, runPhase:0, faceRight:true
+  runPhase:0, faceRight:true
 };
 var ball = { x:0, h:0, z:SERVE_Z, vx:0, vy:0, vz:0, rot:0, held:true, hitNet:false, rest:true, trail:[] };
 var phase = "ready";         // ready | flight | down | walkback
@@ -1103,7 +1103,6 @@ var time = 0;
 var frameCount = 0;          // frames elapsed since the current serve started
 var stepPlay = false, stepAcc = 0, stepEngaged = false, stepPlaySawServe = false;
 var diffKey = "normal";
-var activeType = "normal";  // the serve is always a normal serve
 var speedMul = 1;
 var viewMode = reduceMotion ? "wide" : "focus";
 var showPlan = true, showTrail = true, autoRepeat = false;
@@ -1392,18 +1391,19 @@ function updateCamera(dt){
    no ball painted in; the program ball is drawn at the hands while
    waiting, and the toss starts from exactly that spot. Contact is
    palm-based: a serve is struck with the palm, not the fingertips,
-   and the ball's center rests one drawn ball radius (BALL_R ×
-   ballScale ≈8.1 units — the radius the ball is actually drawn at,
-   not the 15-unit physics radius) past the palm, so the ball's edge
-   lands on the palm. The contact point and held-ball position
+   and the ball's center rests about 8 cel px (≈2.3 units) past the
+   palm along the arm. The drawn ball radius is about 28.5 cel px
+   (BALL_R × ballScale ≈8.1 units, not the 15-unit physics radius),
+   so at contact the ball covers the hand. The contact point and
+   held-ball position
    were measured from the cels at 3.516 cel px per unit
    (1 / (0.98 × SPRITE_K)). */
 /* Current normal-serve art has its own contact point, measured
    from its own contact cel (col 2): the palm center sits at cel
    (117,39); from the foot anchor (160,504) that is −43 px forward
    and 465 px up, i.e. −12.2 units forward at h≈132.3 at 3.516 cel
-   px per unit, and with the drawn ball radius resting on top of the
-   palm the contact point is −12.2 forward at h 134.6 (measured
+   px per unit, and the contact point is −12.2 forward at h 134.6,
+   about 8 cel px (≈2.3 units) past the palm along the arm (measured
    2026-12-24 and confirmed by the user from a marked image before
    being applied here). The arm stands almost straight up behind
    the anchor line, so the value is kept as the final measured
@@ -1444,6 +1444,7 @@ function startToss(){
   ball.held = false; ball.rest = false;
   ball.trail.length = 0;
   planned = null; resultInfo = null;
+  netCrossH = null; crossedNet = false;
   apexH = player.h + holdOffset().h;
   player.x = SERVE_X; player.h = 0; player.vy = 0; player.grounded = true;
   placeHeldBall();
@@ -1506,13 +1507,15 @@ function doServe(){
 }
 function judgeLanding(){
   var inCourt = ball.x >= COURT_L && ball.x <= COURT_R && Math.abs(ball.z) <= 410;
-  if(ball.hitNet){
-    if(inCourt && ball.x > NET_X) return { label:"ネットイン（イン）", kind:"in" };
-    return { label:"ネット", kind:"net" };
-  }
-  if(inCourt && ball.x > NET_X) return { label:"イン", kind:"in" };
+  /* Judge by where the ball actually came down. A ball that grazed the
+     tape (hitNet) can still carry past the opponent's court, so the
+     landing spot decides first; "net" is only for balls that fell on
+     the server's own side. */
+  if(inCourt && ball.x > NET_X)
+    return ball.hitNet ? { label:"ネットイン（イン）", kind:"in" } : { label:"イン", kind:"in" };
   if(Math.abs(ball.z) > 410) return { label:"アウト（サイド）", kind:"out" };
   if(ball.x > COURT_R) return { label:"アウト（ロング）", kind:"out" };
+  if(ball.hitNet) return { label:"ネット", kind:"net" };
   return { label:"アウト", kind:"out" };
 }
 function finishServe(res){
@@ -1532,7 +1535,13 @@ function finishServe(res){
       ((ball.x - NET_X) * 9 / 410).toFixed(1) + " m）";
   var netTxt = netCrossH == null ? "" :
     "ネット通過 h " + Math.round(netCrossH) + "（上端から +" + Math.round(netCrossH - NET_H) + "）";
-  setStatus(res.label, landTxt + (netTxt ? "　／　" + netTxt : ""));
+  res.sub = landTxt + (netTxt ? "　／　" + netTxt : "");
+  /* Keep the landing spot itself: the readout panel shows it while the
+     ball rolls on and after it is held again, when the ball's live
+     position no longer says where the serve came down. Callers that
+     decide the serve mid-flight (antenna) pass landX: null. */
+  if(res.landX === undefined) res.landX = ball.x;
+  setStatus(res.label, res.sub);
   var hist = $("history");
   var empty = hist.querySelector(".empty");
   if(empty) empty.remove();
@@ -1585,14 +1594,14 @@ function updateBall(dt){
       netCrossH = ball.h;
       /* Side-miss balls are decided to land at |tz| 430.5-512.5, but z
          moves linearly from the server's 270.6 toward tz, so at the net
-         (roughly halfway) z is still mostly inside 410 — at most about
-         410 in the extreme normal-serve case. They must be judged as
+         (roughly halfway) z is still around 410 — at most about
+         418 in the extreme normal-serve case. They must be judged as
          side-out at landing, not as antenna-out here, so planned side
          balls are exempt from this check. */
       if(!(planned && planned.errKind === "side") &&
          Math.abs(ball.z) > 410 && ball.h > NET_H - 62){
         ball.vy = Math.abs(ball.vy) * 0.35; ball.vx *= 0.5;
-        finishServe({ label:"アンテナの外を通した", kind:"out" });
+        finishServe({ label:"アンテナの外を通した", kind:"out", landX:null });
         return;
       }
     }
@@ -1604,6 +1613,7 @@ function updateBall(dt){
       if(ball.h > NET_H + 4 && ball.vy < 0 && Math.abs(ball.x - NET_X) < 12){
         ball.h = NET_H + BALL_R; ball.vy = Math.abs(ball.vy) * 0.42;
         ball.hitNet = true;
+        sfx.net();
       } else {
         var side = ball.x < NET_X ? -1 : 1;
         ball.x = NET_X + side * (5 + BALL_R);
@@ -1665,6 +1675,23 @@ function setStatus(main, sub){
   el.className = resultInfo && phase === "down" ? "result-" + resultInfo.kind : "";
   $("statusSub").textContent = sub || "";
 }
+function syncStatusBand(){
+  /* Re-derive the status band from the current state. After stepping
+     back or resuming, the text restored from a snapshot (or left over
+     from pausing) can disagree with the actual state, so the band is
+     always rebuilt here instead of being trusted from a snapshot. */
+  if(paused){ setStatus("一時停止中", ""); return; }
+  if(phase === "ready"){
+    setStatus("サーブ待ち", autoRepeat ? "自動で繰り返します。" : "「サーブする」を押してください。");
+  } else if(phase === "toss"){
+    setStatus("通常サーブ — トス", "");
+  } else if(phase === "flight"){
+    setStatus("通常サーブ — 飛行中", "");
+  } else if(resultInfo){
+    setStatus(resultInfo.label, resultInfo.sub);
+    if(phase === "walkback") $("statusMain").className = "result-" + resultInfo.kind;
+  }
+}
 function updateServeBtn(){
   $("serveBtn").disabled = paused || phase !== "ready";
 }
@@ -1694,9 +1721,9 @@ function syncReadout(){
     $("roLand").textContent = "予定：ネットから " + Math.round(planned.x - NET_X) +
       " 単位（約 " + ((planned.x - NET_X) * 9 / 410).toFixed(1) + " m）";
   else if(phase === "down" || phase === "walkback" || phase === "ready" && stats.total > 0 && resultInfo)
-    $("roLand").textContent = resultInfo && resultInfo.kind !== "net"
-      ? "ネットから " + Math.round(ball.x - NET_X) + " 単位（約 " +
-        ((ball.x - NET_X) * 9 / 410).toFixed(1) + " m）" : "—";
+    $("roLand").textContent = resultInfo && resultInfo.kind !== "net" && resultInfo.landX != null
+      ? "ネットから " + Math.round(resultInfo.landX - NET_X) + " 単位（約 " +
+        ((resultInfo.landX - NET_X) * 9 / 410).toFixed(1) + " m）" : "—";
   else $("roLand").textContent = "—";
 }
 
@@ -1744,7 +1771,7 @@ function setServer(key){
 bindSeg("server", function(v){ setServer(v); });
 bindSeg("diff", function(v){ diffKey = v; });
 bindSeg("speed", function(v){ speedMul = parseFloat(v); });
-bindSeg("view", function(v){ viewMode = v; });
+bindSeg("view", function(v){ viewMode = v; if(paused || stepPlay) updateCamera(1000); });
 if(reduceMotion){
   document.querySelectorAll("[data-view]").forEach(function(b){
     b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === "wide"));
@@ -1761,8 +1788,7 @@ $("pauseBtn").addEventListener("click", function(){
   paused = !paused;
   stepEngaged = false;
   syncPauseBtn();
-  if(paused) setStatus("一時停止中", "");
-  else if(phase === "ready") setStatus("サーブ待ち", "");
+  syncStatusBand();
   updateServeBtn();
   this.blur();
 });
@@ -1800,7 +1826,7 @@ var HISTORY_MAX = 1800;
 function copyState(o){ return o ? Object.assign({}, o) : null; }
 function snapshotState(){
   return {
-    phase: phase, time: time, frameCount: frameCount, activeType: activeType,
+    phase: phase, time: time, frameCount: frameCount,
     serverKey: serverKey,
     player: Object.assign({}, player),
     ball: { x:ball.x, h:ball.h, z:ball.z, vx:ball.vx, vy:ball.vy, vz:ball.vz,
@@ -1811,13 +1837,14 @@ function snapshotState(){
     flightT: flightT, apexH: apexH, netCrossH: netCrossH, crossedNet: crossedNet,
     downT: downT, autoT: autoT, tossT: tossT, hitAge: hitAge,
     stats: Object.assign({}, stats),
+    viewMode: viewMode, viewZoom: viewZoom, viewPanX: viewPanX, viewPanY: viewPanY,
     statusMain: $("statusMain").textContent, statusCls: $("statusMain").className,
     statusSub: $("statusSub").textContent,
     histHTML: $("history").innerHTML
   };
 }
 function restoreState(s){
-  phase = s.phase; time = s.time; frameCount = s.frameCount; activeType = s.activeType;
+  phase = s.phase; time = s.time; frameCount = s.frameCount;
   if(s.serverKey && SERVERS[s.serverKey]){ serverKey = s.serverKey; syncServerSeg(); }
   Object.assign(player, s.player);
   Object.assign(ball, s.ball);
@@ -1826,6 +1853,8 @@ function restoreState(s){
   resultInfo = copyState(s.resultInfo);
   flightT = s.flightT; apexH = s.apexH; netCrossH = s.netCrossH; crossedNet = s.crossedNet;
   downT = s.downT; autoT = s.autoT; tossT = s.tossT; hitAge = s.hitAge;
+  if(s.viewMode === viewMode){ viewZoom = s.viewZoom; viewPanX = s.viewPanX; viewPanY = s.viewPanY; }
+  else updateCamera(1000);   // view was switched since: jump to this frame's framing
   stats.total = s.stats.total; stats.inC = s.stats.inC;
   stats.net = s.stats.net; stats.out = s.stats.out;
   $("cntTotal").textContent = stats.total;
@@ -1836,11 +1865,26 @@ function restoreState(s){
   sm.textContent = s.statusMain; sm.className = s.statusCls;
   $("statusSub").textContent = s.statusSub;
   $("history").innerHTML = s.histHTML;
-  lastStripKey = "";
 }
 function pushSnapshot(){
   stepHistory.push(snapshotState());
   if(stepHistory.length > HISTORY_MAX) stepHistory.shift();
+}
+var READY_HIST_FRAMES = 60;   // keep the last 60 frames' worth of the wait (the stance loop is 48)
+function trimReadyHistory(){
+  /* Drop the trailing run of "ready" snapshots older than
+     READY_HIST_FRAMES frames (by the snapshots' time stamps), so
+     waiting keeps a step-back window of a fixed length of time at
+     any refresh rate, without growing the history or pushing the
+     serve out (HISTORY_MAX). */
+  var n = stepHistory.length;
+  if(!n || stepHistory[n - 1].phase !== "ready") return;
+  var start = n - 1;
+  while(start > 0 && stepHistory[start - 1].phase === "ready") start--;
+  var newest = stepHistory[n - 1].time;
+  var cut = start;
+  while(cut < n && newest - stepHistory[cut].time > READY_HIST_FRAMES) cut++;
+  if(cut > start) stepHistory.splice(start, cut - start);
 }
 function engageStep(){
   if(stepPlay) setStepPlay(false);
@@ -1851,17 +1895,21 @@ function stepForward(){
   engageStep();
   pushSnapshot();
   update(1);
+  updateCamera(1);
   updateServeBtn();
 }
 function stepBack(){
+  if(!stepHistory.length) return;   // nothing to restore: do not even pause
   engageStep();
   var s = stepHistory.pop();
-  if(s) restoreState(s);
+  restoreState(s);
+  syncStatusBand();
   updateServeBtn();
 }
 function advanceFrame(){
   pushSnapshot();
   update(1);
+  updateCamera(1);
   if(phase !== "ready") stepPlaySawServe = true;
   else if(stepPlaySawServe) setStepPlay(false);
 }
@@ -1873,6 +1921,7 @@ function setStepPlay(on){
   if(on){
     stepEngaged = true;
     if(paused){ paused = false; syncPauseBtn(); updateServeBtn(); }
+    syncStatusBand();
   }
 }
 $("stepBackBtn").addEventListener("click", function(){ stepBack(); this.blur(); });
@@ -1891,10 +1940,10 @@ window.addEventListener("keydown", function(e){
     if(!e.repeat) $("pauseBtn").click();
   } else if((e.key === "m" || e.key === "M") && tag !== "INPUT"){
     if(!e.repeat) $("soundBtn").click();
-  } else if(e.key === "ArrowRight" && tag !== "INPUT" && tag !== "SELECT"){
+  } else if(e.key === "ArrowRight" && tag !== "INPUT" && tag !== "SELECT" && !e.altKey && !e.ctrlKey && !e.metaKey){
     e.preventDefault();
     stepForward();
-  } else if(e.key === "ArrowLeft" && tag !== "INPUT" && tag !== "SELECT"){
+  } else if(e.key === "ArrowLeft" && tag !== "INPUT" && tag !== "SELECT" && !e.altKey && !e.ctrlKey && !e.metaKey){
     e.preventDefault();
     stepBack();
   }
@@ -1915,7 +1964,6 @@ function frame(ts){
   var rawMs = ts - lastTs;
   var dt = clamp(rawMs / 16.667, 0, 2.4);
   lastTs = ts;
-  updateCamera(dt);
   if(stepPlay){
     stepAcc += rawMs;
     while(stepAcc >= 1000){
@@ -1925,13 +1973,33 @@ function frame(ts){
     }
   } else if(!paused){
     var total = dt * speedMul;
+    /* Snap the step to a multiple of 0.5 when it is close. Refresh
+       jitter otherwise leaves fractions like 35.999 in the elapsed
+       counters, which can delay a pose change by a frame and make
+       the displayed frame number disagree with the cel shown. */
+    if(Math.abs(total * 2 - Math.round(total * 2)) < 0.1) total = Math.round(total * 2) / 2;
     while(total > 0){
       var step = Math.min(1, total);
-      pushSnapshot();
+      /* Absorb a tiny remainder (refresh-rate jitter can leave a step
+         of ~0.002 frames) into this step, so the step history does not
+         fill with near-zero steps that make stepBack appear stuck. */
+      if(total - step > 0 && total - step < 0.05) step = total;
+      /* While waiting in "ready", record history but keep only the
+         last READY_HIST_FRAMES frames' worth of the wait (see
+         trimReadyHistory): the receiver's stance loop can be stepped
+         back through, yet a long wait cannot bury the serve in the
+         history or push it out (HISTORY_MAX). doServe() records its
+         own snapshot when a serve starts. */
+      if(phase !== "ready") pushSnapshot();
+      else { pushSnapshot(); trimReadyHistory(); }
       update(step);
       total -= step;
     }
   }
+  /* The camera is part of the stepped state: while paused or in 1 FPS
+     step play it stays where the current frame puts it, instead of
+     drifting back to the wide view in real time. */
+  updateCamera(paused || stepPlay ? 0 : dt);
   draw();
   syncReadout();
   updateServeBtn();
