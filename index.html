@@ -1936,9 +1936,9 @@ window.addEventListener("keydown", function(e){
   if(e.key === " " && tag !== "BUTTON" && tag !== "INPUT" && tag !== "SELECT"){
     e.preventDefault();
     if(!e.repeat){ doServe(); updateServeBtn(); }
-  } else if((e.key === "p" || e.key === "P" || e.key === "Escape") && tag !== "INPUT"){
+  } else if((e.key === "p" || e.key === "P" || e.key === "Escape") && tag !== "INPUT" && !e.altKey && !e.ctrlKey && !e.metaKey){
     if(!e.repeat) $("pauseBtn").click();
-  } else if((e.key === "m" || e.key === "M") && tag !== "INPUT"){
+  } else if((e.key === "m" || e.key === "M") && tag !== "INPUT" && !e.altKey && !e.ctrlKey && !e.metaKey){
     if(!e.repeat) $("soundBtn").click();
   } else if(e.key === "ArrowRight" && tag !== "INPUT" && tag !== "SELECT" && !e.altKey && !e.ctrlKey && !e.metaKey){
     e.preventDefault();
