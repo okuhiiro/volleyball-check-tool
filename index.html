@@ -1875,7 +1875,7 @@ function trimReadyHistory(){
   /* Drop the trailing run of "ready" snapshots older than
      READY_HIST_FRAMES frames (by the snapshots' time stamps), so
      waiting keeps a step-back window of a fixed length of time at
-     any refresh rate, without growing the history or pushing the
+     any playback speed, without growing the history or pushing the
      serve out (HISTORY_MAX). */
   var n = stepHistory.length;
   if(!n || stepHistory[n - 1].phase !== "ready") return;
@@ -1957,12 +1957,23 @@ if(document.fonts && document.fonts.ready)
 placeHeldBall();
 syncServerSeg();
 updateServeBtn();
-var lastTs = 0;
+/* 60 FPS cap: the main loop ticks 60 times a second at any refresh
+   rate. The simulation always advances in whole 1-frame updates; the
+   playback speed only sets how many of them a tick runs (0.5x: every
+   other tick, 1.5x: one and two in turn, 2x: two), so a serve comes
+   out the same at every speed. The clock below only decides whether a
+   tick is due on this refresh: none on some refreshes of a faster
+   screen, two on a 30 Hz one. */
+var TICK_MS = 1000 / 60;
+var TICK_EARLY_MS = 2.5;   // a tick may run this early, so refresh jitter does not skip or double one
+var TICK_ALIGN_MS = 0.5;   // a remainder this small is dropped, so a 59.94 Hz screen stays at one tick per refresh
+var TICK_MAX = 3;          // most ticks made up in one refresh (after a stall or a hidden tab)
+var lastTs = 0, tickClock = 0;
+var framesDue = 0;         // frames owed by the playback speed; the 0.5 left over carries to the next tick
 function frame(ts){
   requestAnimationFrame(frame);
   if(!lastTs) lastTs = ts;
   var rawMs = ts - lastTs;
-  var dt = clamp(rawMs / 16.667, 0, 2.4);
   lastTs = ts;
   if(stepPlay){
     stepAcc += rawMs;
@@ -1972,34 +1983,30 @@ function frame(ts){
       if(!stepPlay){ stepAcc = 0; break; }
     }
   } else if(!paused){
-    var total = dt * speedMul;
-    /* Snap the step to a multiple of 0.5 when it is close. Refresh
-       jitter otherwise leaves fractions like 35.999 in the elapsed
-       counters, which can delay a pose change by a frame and make
-       the displayed frame number disagree with the cel shown. */
-    if(Math.abs(total * 2 - Math.round(total * 2)) < 0.1) total = Math.round(total * 2) / 2;
-    while(total > 0){
-      var step = Math.min(1, total);
-      /* Absorb a tiny remainder (refresh-rate jitter can leave a step
-         of ~0.002 frames) into this step, so the step history does not
-         fill with near-zero steps that make stepBack appear stuck. */
-      if(total - step > 0 && total - step < 0.05) step = total;
-      /* While waiting in "ready", record history but keep only the
-         last READY_HIST_FRAMES frames' worth of the wait (see
-         trimReadyHistory): the receiver's stance loop can be stepped
-         back through, yet a long wait cannot bury the serve in the
-         history or push it out (HISTORY_MAX). doServe() records its
-         own snapshot when a serve starts. */
-      if(phase !== "ready") pushSnapshot();
-      else { pushSnapshot(); trimReadyHistory(); }
-      update(step);
-      total -= step;
+    tickClock = Math.min(tickClock + rawMs, TICK_MS * TICK_MAX);
+    while(tickClock >= TICK_MS - TICK_EARLY_MS){
+      tickClock -= TICK_MS;
+      framesDue += speedMul;
+      while(framesDue >= 1){
+        framesDue -= 1;
+        /* While waiting in "ready", only the last READY_HIST_FRAMES
+           frames' worth of the wait is kept (see trimReadyHistory):
+           the receiver's stance loop can be stepped back through, yet
+           a long wait cannot bury the serve in the history or push it
+           out (HISTORY_MAX). doServe() records its own snapshot when a
+           serve starts. */
+        pushSnapshot();
+        trimReadyHistory();
+        update(1);
+      }
+      /* The camera is part of the stepped state, so it moves only with
+         the ticks: while paused or in 1 FPS step play it stays where
+         the current frame puts it. It eases in real time, so the
+         playback speed does not apply. */
+      updateCamera(1);
     }
+    if(Math.abs(tickClock) < TICK_ALIGN_MS) tickClock = 0;
   }
-  /* The camera is part of the stepped state: while paused or in 1 FPS
-     step play it stays where the current frame puts it, instead of
-     drifting back to the wide view in real time. */
-  updateCamera(paused || stepPlay ? 0 : dt);
   draw();
   syncReadout();
   updateServeBtn();
