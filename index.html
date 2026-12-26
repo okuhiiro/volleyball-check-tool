@@ -1612,7 +1612,7 @@ function updateBall(dt){
     if(ndx*ndx + ndh*ndh < BALL_R*BALL_R){
       if(ball.h > NET_H + 4 && ball.vy < 0 && Math.abs(ball.x - NET_X) < 12){
         ball.h = NET_H + BALL_R; ball.vy = Math.abs(ball.vy) * 0.42;
-        ball.hitNet = true;
+        ball.hitNet = true; planned = null;
         sfx.net();
       } else {
         var side = ball.x < NET_X ? -1 : 1;
