@@ -84,7 +84,7 @@
         font-size:1.02rem; padding:9px 26px; border-radius:12px;
         font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800;
       }
-      .btn-primary:disabled{ opacity:.45; cursor:default; }
+      .btn-primary:disabled, .btn[data-miss]:disabled{ opacity:.45; cursor:default; }
       .btn[aria-pressed="true"]{ background:var(--amber-soft); border-color:var(--amber); color:var(--ink); }
       .btn:active{ transform:translateY(1px); }
       kbd{
@@ -142,117 +142,7 @@
         margin:14px 0 2px;
       }
       .memo h3:first-of-type{ margin-top:8px; }
-      .coord-fig{ margin:10px 0 4px; }
-      .coord-fig svg{
-        display:block; width:100%; height:auto;
-        background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-      }
-      .coord-fig figcaption{ font-size:.86rem; color:var(--muted); margin-top:6px; }
-      .coord-fig text{ font-family:"Zen Kaku Gothic New", system-ui, sans-serif; }
-      .coord-fig .t-ink{ fill:var(--ink); font-weight:700; }
-      .coord-fig .t-mut{ fill:var(--muted); }
-      .coord-fig .t-acc{ fill:var(--amber); font-weight:800; }
-      .coord-fig .ln-axis{ stroke:var(--muted); stroke-width:2; }
-      .coord-fig .ln-dash{ stroke:var(--amber); stroke-width:1.6; stroke-dasharray:5 4; }
-      .coord-fig .ln-top{ stroke:var(--line); stroke-width:1.4; stroke-dasharray:4 4; }
-      .coord-fig .ln-ground{ stroke:var(--ink); stroke-width:3; }
-      .coord-fig .ln-net{ stroke:var(--ink); stroke-width:3; }
-      .coord-fig .ln-mesh{ stroke:var(--muted); stroke-width:1.2; }
-      .coord-fig .arrow{ fill:var(--muted); }
-      .coord-fig .ball-c{ fill:var(--panel); stroke:var(--ink); stroke-width:2; }
-      .coord-fig .court-fill{ fill:var(--amber); opacity:.30; }
-      .coord-fig .ln-dim{ stroke:var(--muted); stroke-width:1.4; }
-      .wait-ball-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 0 4px; }
-      @media (max-width:560px){ .wait-ball-grid{ grid-template-columns:1fr; } }
-      .wait-ball-fig{ margin:0; }
-      .wait-ball-fig h4{
-        font-family:"M PLUS Rounded 1c", sans-serif; font-size:.9rem; font-weight:800;
-        margin:0 0 6px;
-      }
-      .wait-ball-fig img{
-        display:block; width:50%; height:auto;
-        background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-      }
-      .wait-ball-fig figcaption{ font-size:.86rem; color:var(--muted); margin-top:6px; line-height:1.55; }
-      .wait-ball-fig figcaption b{ font-family:var(--mono); font-weight:700; color:var(--ink); }
-      .wait-ball-legend{ list-style:none; margin:10px 0 4px; padding:0; font-size:.88rem; }
-      .wait-ball-legend li{ margin-bottom:4px; display:flex; align-items:center; gap:8px; }
-      .wait-ball-legend .mk{
-        flex-shrink:0; width:14px; height:14px; border-radius:50%;
-        display:inline-flex; align-items:center; justify-content:center;
-      }
-      .wait-ball-legend .mk-red{ border:3px solid #dc2626; }
-      .wait-ball-legend .mk-blue{ border:3px solid #2563eb; }
-      .wait-ball-legend .mk-cross{
-        border-radius:0; color:#16a34a; font-weight:900; font-size:16px; line-height:1;
-      }
-      .sheet-fig{ margin:10px 0 4px; }
-      .sheet-fig h4{
-        font-family:"M PLUS Rounded 1c", sans-serif; font-size:.9rem; font-weight:800;
-        margin:0 0 6px;
-      }
-      .sheet-fig img{
-        display:block; width:100%; height:auto;
-        background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-      }
-      .sheet-wrap{ position:relative; }
-      .sheet-wrap img{ border-radius:10px; }
-      .sheet-overlay{
-        position:absolute; inset:0; width:100%; height:100%;
-        pointer-events:none; display:block;
-      }
-      .sheet-overlay .frame-line{ stroke:var(--amber); stroke-width:3; opacity:.9; }
-      .sheet-overlay .foot-line{ stroke:#16a34a; stroke-width:2.5; stroke-dasharray:12 7; opacity:.95; }
-      .sheet-overlay .anchor-line{ stroke:#16a34a; stroke-width:5; stroke-linecap:round; }
-      .sheet-overlay .anchor-dot{ fill:#16a34a; }
-      .sheet-fig figcaption{ font-size:.86rem; color:var(--muted); margin-top:6px; line-height:1.55; }
-      .serve-seq{ display:flex; flex-wrap:wrap; align-items:flex-start; gap:8px 6px; margin:6px 0 4px; }
-      .serve-seq figure{ margin:0; flex:1 1 128px; max-width:196px; }
-      .serve-seq-title{
-        font-family:"M PLUS Rounded 1c", sans-serif; font-size:.9rem; font-weight:800;
-        margin:10px 0 0;
-      }
-      .seq-cel{
-        aspect-ratio:320 / 512; border:1px solid var(--line); border-radius:10px;
-        background-color:var(--panel2);
-        background-image:url("assets/sprite-red5-serve.png");
-        background-size:400% 100%; background-repeat:no-repeat;
-      }
-      .seq-cel.red3{ background-image:url("assets/sprite-red3-serve.png"); }
-      .seq-cel.c0{ background-position:0% 0; }
-      .seq-cel.c1{ background-position:33.333% 0; }
-      .seq-cel.c2{ background-position:66.667% 0; }
-      .seq-cel.c3{ background-position:100% 0; }
-      .serve-seq figcaption{ font-size:.86rem; margin-top:5px; text-align:center; line-height:1.5; }
-      .serve-seq figcaption b{ font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; }
-      .serve-seq figcaption .cel-no{ display:block; color:var(--muted); font-size:.8rem; font-family:var(--mono); }
-      .seq-arrow{
-        flex:0 0 auto; align-self:center; margin-bottom:2.6em;
-        color:var(--muted); font-weight:900; font-size:1.05rem;
-      }
-      .scale-ctl{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:6px 0 2px; }
-      .scale-ctl .seg button{ font-size:.85rem; padding:5px 12px; }
-      .scale-note{ font-size:.82rem; color:var(--muted); }
-      /* Red 3 at 1.08x: sprite scaled about the foot anchor (160,504).
-         Background size/positions below keep the anchor point fixed
-         inside each fixed cel frame (anchor at 50% / 98.4375%). */
-      .serve-seq.is-scaled .seq-cel.red3{ background-size:432% 108%; }
-      .serve-seq.is-scaled .seq-cel.red3.c0{ background-position:1.205% 98.438%; }
-      .serve-seq.is-scaled .seq-cel.red3.c1{ background-position:33.735% 98.438%; }
-      .serve-seq.is-scaled .seq-cel.red3.c2{ background-position:66.265% 98.438%; }
-      .serve-seq.is-scaled .seq-cel.red3.c3{ background-position:98.795% 98.438%; }
-      .wait-scale-frame{
-        width:50%; aspect-ratio:320 / 512; overflow:hidden;
-        background:var(--panel2); border:1px solid var(--line); border-radius:10px;
-      }
-      .wait-ball-fig .wait-scale-frame img{
-        width:100%; height:100%; border:0; border-radius:0; background:transparent;
-        transform-origin:50% 98.4375%;
-      }
-      .wait-scale-frame.is-scaled img{ transform:scale(1.08); }
-      @media (prefers-reduced-motion: no-preference){
-        .wait-ball-fig .wait-scale-frame img{ transition:transform .18s ease; }
-      }
+      .memo h2 a.spec-link{ display:flex; min-height:2.25rem; align-items:center; gap:.5em; color:inherit; text-decoration:none; }
       footer{ margin-top:16px; color:var(--muted); font-size:.82rem; }
       .collapsible > h2{ cursor:pointer; display:flex; align-items:center; gap:.5em; }
       .collapsible > h2:focus-visible{ outline:3px solid var(--amber); outline-offset:3px; border-radius:6px; }
@@ -283,6 +173,14 @@
           <div>
             <button class="btn btn-primary" id="serveBtn" type="button">サーブする<kbd>Space</kbd></button>
             <button class="btn" id="pauseBtn" type="button">一時停止<kbd>P</kbd></button>
+          </div>
+        </div>
+        <div class="ctl-group">
+          <span class="ctl-label">わざとミス（サーブ）</span>
+          <div>
+            <button class="btn" type="button" data-miss="net">ネット</button>
+            <button class="btn" type="button" data-miss="long">ロング</button>
+            <button class="btn" type="button" data-miss="side">サイド</button>
           </div>
         </div>
         <div class="ctl-group">
@@ -371,397 +269,12 @@
         </section>
       </div>
 
-      <section class="panel memo collapsible is-collapsed" aria-label="座標の仕様メモ">
-        <h2 tabindex="0" role="button" aria-expanded="false">座標の仕様<span class="collapse-mark" aria-hidden="true">▸</span></h2>
-        <ul>
-          <li>座標：xは左エンドライン <b>70</b>・ネット <b>480</b>・右エンドライン <b>890</b>（ネット〜エンドライン410単位＝9m、1単位≒2.2cm）。サーバーはエンドラインの20単位後方、ネットから <b>430</b> 単位の位置に立ちます。</li>
-          <li>高さ h：地面を <b>0</b> として上向きが正です（下の図）。選手の足元は <b>h=0</b>、ネットのてっぺんは <b>h=134</b> です。内部の保持もこの h で行い、x・z と同じ単位で表します。</li>
-          <li>z（奥行き）：コートを上から見たときの奥行きです。xと同じ単位で表し、奥のサイドラインが <b>z=−410</b>、コート中央が <b>z=0</b>、手前のサイドラインが <b>z=+410</b> です（下の図）。サーバー（赤5番・赤3番共通）の立ち位置・トス・打点は <b>z=270.6</b> 固定で、落下予定点の奥行きは通常 <b>±319.8</b> 以内、ロングミスのときは <b>±369</b> まで広がり、サイドミスのときはサイドラインの外 <b>|z| = 430.5〜512.5</b> に決まります。</li>
-          <li>vy（上下速度）：ボールの上下の速度で、単位は <b>単位／フレーム</b>（60FPS基準）です。hが上向き正のため、<b>正が上昇・負が下降</b> です。打った後は毎フレーム重力 <b>0.21</b> が vy から引かれるので、vyは打撃時の正の値から減り続け、頂点で <b>0</b> を通り、落下時は負の値になります（下の図）。目安は通常サーブが打撃時 約<b>+4.4〜+5.7</b> → 落下時 約<b>−7.4〜−9.0</b> です。</li>
-        </ul>
-        <figure class="coord-fig">
-          <svg viewBox="0 0 560 220" role="img" aria-label="コートを横から見た模式図。x軸は左から右へ増え、左エンドラインがx=70、ネットがx=480、右エンドラインがx=890で、コートの幅は820単位。ネットからエンドラインまでは410単位であることを示す。内部座標の原点x=0と、右端のx=960の位置も示す。">
-            <line class="ln-dim" x1="280" y1="26" x2="500" y2="26" />
-            <line class="ln-dim" x1="280" y1="20" x2="280" y2="32" />
-            <line class="ln-dim" x1="500" y1="20" x2="500" y2="32" />
-            <text class="t-mut" x="390" y="16" font-size="12.5" text-anchor="middle">ネット〜エンドライン 410単位（＝9m）</text>
-            <text class="t-ink" x="280" y="54" font-size="14" text-anchor="middle">ネット</text>
-            <line class="ln-mesh" x1="266" y1="76" x2="294" y2="76" />
-            <line class="ln-mesh" x1="266" y1="88" x2="294" y2="88" />
-            <line class="ln-mesh" x1="266" y1="100" x2="294" y2="100" />
-            <line class="ln-mesh" x1="266" y1="112" x2="294" y2="112" />
-            <line class="ln-net" x1="280" y1="126" x2="280" y2="64" />
-            <line class="ln-net" x1="264" y1="64" x2="296" y2="64" />
-            <text class="t-ink" x="60" y="96" font-size="13" text-anchor="middle">左エンドライン</text>
-            <text class="t-ink" x="500" y="96" font-size="13" text-anchor="middle">右エンドライン</text>
-            <rect class="court-fill" x="60" y="118" width="440" height="8" />
-            <line class="ln-ground" x1="14" y1="126" x2="546" y2="126" />
-            <text class="t-mut" x="288" y="148" font-size="12.5" text-anchor="middle">x軸（左から右へ増える）</text>
-            <text class="t-mut" x="22" y="148" font-size="12" text-anchor="middle">原点</text>
-            <text class="t-ink" x="533" y="148" font-size="12.5" text-anchor="middle">x = 960</text>
-            <line class="ln-axis" x1="22" y1="158" x2="518" y2="158" />
-            <polygon class="arrow" points="510,151 510,165 524,158" />
-            <line class="ln-dim" x1="22" y1="151" x2="22" y2="165" />
-            <line class="ln-dim" x1="533" y1="151" x2="533" y2="165" />
-            <text class="t-acc" x="22" y="178" font-size="13" text-anchor="middle">x = 0</text>
-            <text class="t-ink" x="60" y="178" font-size="13" text-anchor="middle">x = 70</text>
-            <text class="t-ink" x="280" y="178" font-size="13" text-anchor="middle">x = 480</text>
-            <text class="t-ink" x="500" y="178" font-size="13" text-anchor="middle">x = 890</text>
-            <line class="ln-dim" x1="60" y1="196" x2="500" y2="196" />
-            <polygon class="arrow" points="68,190 68,202 56,196" />
-            <polygon class="arrow" points="492,190 492,202 504,196" />
-            <text class="t-acc" x="280" y="214" font-size="14" text-anchor="middle">コートの幅 820単位</text>
-          </svg>
-          <figcaption>同じくコートを横から見た模式図で、横方向の位置 x の数え方です。xは左から右へ増え、左エンドラインが 70、ネットが 480、右エンドラインが 890 で、コートの幅は 820 単位です。サーバーは左エンドラインの20単位後方（x=50）、ネットから 430 単位の位置に立ちます。左端の x=0 が内部座標の原点で、座標の右端は x=960 です。</figcaption>
-        </figure>
-        <figure class="coord-fig">
-          <svg viewBox="0 0 560 320" role="img" aria-label="コート側面の模式図。高さhは地面を0として上向きに測り、ネット上端はh=134、地面すれすれのボール中心はh=15の例を示す。">
-            <line class="ln-dash" x1="70" y1="188" x2="505" y2="188" />
-            <line class="ln-dash" x1="70" y1="243" x2="505" y2="243" />
-            <line class="ln-axis" x1="505" y1="250" x2="505" y2="34" />
-            <polygon class="arrow" points="498,42 512,42 505,28" />
-            <line class="ln-ground" x1="30" y1="250" x2="540" y2="250" />
-            <line class="ln-mesh" x1="290" y1="200" x2="310" y2="200" />
-            <line class="ln-mesh" x1="290" y1="212" x2="310" y2="212" />
-            <line class="ln-mesh" x1="290" y1="224" x2="310" y2="224" />
-            <line class="ln-mesh" x1="290" y1="236" x2="310" y2="236" />
-            <line class="ln-net" x1="300" y1="250" x2="300" y2="188" />
-            <line class="ln-net" x1="284" y1="188" x2="316" y2="188" />
-            <circle class="ball-c" cx="390" cy="243" r="9" />
-            <text class="t-mut" x="542" y="140" font-size="13" text-anchor="middle" transform="rotate(-90 542 140)">h軸（地面から上向き）</text>
-            <text class="t-ink" x="300" y="172" font-size="14" text-anchor="middle">ネット上端</text>
-            <text class="t-ink" x="513" y="184" font-size="13">h = 134</text>
-            <text class="t-ink" x="513" y="239" font-size="13">h = 15</text>
-            <text class="t-mut" x="513" y="268" font-size="12.5">h = 0</text>
-            <text class="t-mut" x="34" y="272" font-size="12.5">地面（コートの床面）</text>
-            <text class="t-ink" x="392" y="214" font-size="13.5" text-anchor="middle">ボール中心 h = 15</text>
-            <text class="t-acc" x="287" y="298" font-size="16" text-anchor="middle">高さ h（地面 = 0、上向きが正）</text>
-          </svg>
-          <figcaption>コートを横から見た模式図です。高さは地面を 0 として上向きに測る h で表し、内部でもこの h のまま保持します。たとえばネット上端は h=134、地面すれすれのボール中心は h=15 になります。打点などの「高さ」はすべてこの h です。</figcaption>
-        </figure>
-        <figure class="coord-fig">
-          <svg viewBox="0 0 560 300" role="img" aria-label="コートを上から見た模式図。奥行きzは奥のサイドラインがマイナス410、中央が0、手前のサイドラインがプラス410。サーバーはzイコール270.6の位置に立ち、落下予定点は通常プラス・マイナス319.8以内、ロングミス時はプラス・マイナス369まで広がり、サイドミス時はサイドラインの外430.5から512.5になることを示す。">
-            <rect class="court-fill" x="70" y="72" width="420" height="145" />
-            <rect x="70" y="52" width="420" height="185" fill="none" class="ln-dim" />
-            <line class="ln-dash" x1="70" y1="62" x2="490" y2="62" />
-            <line class="ln-dash" x1="70" y1="227" x2="490" y2="227" />
-            <line class="ln-top" x1="70" y1="145" x2="490" y2="145" />
-            <line class="ln-net" x1="280" y1="52" x2="280" y2="237" />
-            <line class="ln-net" x1="264" y1="52" x2="296" y2="52" />
-            <line class="ln-net" x1="264" y1="237" x2="296" y2="237" />
-            <line class="ln-ground" x1="70" y1="52" x2="490" y2="52" />
-            <line class="ln-ground" x1="70" y1="237" x2="490" y2="237" />
-            <line class="ln-dim" x1="70" y1="52" x2="70" y2="237" />
-            <line class="ln-dim" x1="490" y1="52" x2="490" y2="237" />
-            <circle class="t-acc" cx="52" cy="206" r="7" />
-            <circle class="ball-c" cx="430" cy="175" r="8" />
-            <text class="t-ink" x="280" y="38" font-size="13" text-anchor="middle">ネット（x = 480）</text>
-            <text class="t-mut" x="70" y="38" font-size="12">左エンドライン</text>
-            <text class="t-mut" x="490" y="38" font-size="12" text-anchor="end">右エンドライン</text>
-            <text class="t-ink" x="62" y="48" font-size="12.5" text-anchor="end">z = −410</text>
-            <text class="t-mut" x="62" y="66" font-size="11.5" text-anchor="end">−369</text>
-            <text class="t-mut" x="62" y="76" font-size="11.5" text-anchor="end">−319.8</text>
-            <text class="t-ink" x="62" y="149" font-size="12.5" text-anchor="end">z = 0</text>
-            <text class="t-mut" x="62" y="221" font-size="11.5" text-anchor="end">+319.8</text>
-            <text class="t-mut" x="62" y="231" font-size="11.5" text-anchor="end">+369</text>
-            <text class="t-ink" x="62" y="253" font-size="12.5" text-anchor="end">z = +410</text>
-            <text class="t-mut" x="150" y="42" font-size="12">奥のサイドライン</text>
-            <text class="t-mut" x="150" y="262" font-size="12">手前のサイドライン</text>
-            <text class="t-mut" x="350" y="137" font-size="11.5">中央 z = 0</text>
-            <text class="t-ink" x="64" y="230" font-size="12.5" text-anchor="middle">サーバー z = 270.6</text>
-            <text class="t-mut" x="430" y="160" font-size="11.5" text-anchor="middle">落下予定点の例</text>
-            <line class="ln-axis" x1="522" y1="52" x2="522" y2="229" />
-            <polygon class="arrow" points="515,221 529,221 522,235" />
-            <text class="t-mut" x="542" y="145" font-size="12.5" text-anchor="middle" transform="rotate(-90 542 145)">z軸（奥 −410 → 手前 +410）</text>
-            <text class="t-acc" x="280" y="288" font-size="12.5" text-anchor="middle">落下予定点は通常 ±319.8 以内／ロング ±369／サイド |z| 430.5〜512.5</text>
-          </svg>
-          <figcaption>コートを上から見た模式図で、奥行き z の数え方です。zはxと同じ単位で表し、奥のサイドラインが −410、中央が 0、手前のサイドラインが +410 です。サーバー（赤5番・赤3番共通）は手前寄りの z=270.6 に固定で立ち、トス・打点も同じ z です。落下予定点の奥行きは通常 ±319.8 以内で決まり、ロングミスのときは ±369 まで広がり、サイドミスのときはサイドラインの外 |z| = 430.5〜512.5 になります。コート内かどうかの判定も |z| ≤ 410 で行います。</figcaption>
-        </figure>
-        <figure class="coord-fig">
-          <svg viewBox="0 0 560 310" role="img" aria-label="ボールの軌道を横から見た模式図。上下速度vyは打撃時に正で上昇し、毎フレーム重力0.21が引かれて減り、頂点で0になり、落下時は負になる。通常サーブは打撃時約プラス4.4からプラス5.7、落下時約マイナス7.4からマイナス9.0であることを示す。">
-            <path d="M 88 168 Q 280 10 462 228" fill="none" class="ln-dash" />
-            <line class="ln-ground" x1="30" y1="244" x2="530" y2="244" />
-            <line class="ln-mesh" x1="266" y1="196" x2="294" y2="196" />
-            <line class="ln-mesh" x1="266" y1="208" x2="294" y2="208" />
-            <line class="ln-mesh" x1="266" y1="220" x2="294" y2="220" />
-            <line class="ln-mesh" x1="266" y1="232" x2="294" y2="232" />
-            <line class="ln-net" x1="280" y1="244" x2="280" y2="184" />
-            <line class="ln-net" x1="264" y1="184" x2="296" y2="184" />
-            <text class="t-mut" x="280" y="168" font-size="12.5" text-anchor="middle">ネット</text>
-            <text class="t-mut" x="34" y="264" font-size="12.5">地面</text>
-            <circle class="ball-c" cx="88" cy="168" r="9" />
-            <circle class="ball-c" cx="280" cy="104" r="9" />
-            <circle class="ball-c" cx="462" cy="228" r="9" />
-            <line class="ln-axis" x1="88" y1="150" x2="88" y2="104" />
-            <polygon class="arrow" points="81,112 95,112 88,98" />
-            <line class="ln-axis" x1="462" y1="188" x2="462" y2="204" />
-            <polygon class="arrow" points="455,197 469,197 462,210" />
-            <text class="t-ink" x="88" y="88" font-size="13.5" text-anchor="middle">打撃</text>
-            <text class="t-acc" x="88" y="52" font-size="12.5" text-anchor="middle">vy 正 ＝ 上昇</text>
-            <text class="t-mut" x="30" y="205" font-size="12">通常 約+4.4〜+5.7</text>
-            <text class="t-ink" x="280" y="78" font-size="13.5" text-anchor="middle">頂点</text>
-            <text class="t-acc" x="280" y="132" font-size="12.5" text-anchor="middle">vy ≒ 0</text>
-            <text class="t-ink" x="462" y="160" font-size="13.5" text-anchor="middle">落下</text>
-            <text class="t-acc" x="462" y="178" font-size="12.5" text-anchor="middle">vy 負 ＝ 下降</text>
-            <text class="t-mut" x="462" y="268" font-size="12" text-anchor="middle">通常 約−7.4〜−9.0</text>
-            <text class="t-ink" x="175" y="150" font-size="12.5" text-anchor="middle">毎フレーム vy に −0.21（重力）</text>
-            <text class="t-mut" x="175" y="168" font-size="11.5" text-anchor="middle">→ vy は減り続ける</text>
-          </svg>
-          <figcaption>ボールの軌道を横から見た模式図で、上下速度 vy の符号と変化です。単位は単位／フレームで、hが上向き正のため正が上昇、負が下降です。打撃時に正だった vy は、毎フレーム重力 0.21 が引かれて減り続け、頂点で 0 を通り、落下時は負の大きな値になります。</figcaption>
-        </figure>
+      <section class="panel memo" aria-label="座標の仕様">
+        <h2><a class="spec-link" href="coord-spec.html" target="_blank" rel="noopener">座標の仕様<span class="collapse-mark" aria-hidden="true">↗</span></a></h2>
       </section>
 
-      <section class="panel memo collapsible is-collapsed" aria-label="サーブの仕様メモ">
-        <h2 tabindex="0" role="button" aria-expanded="false">サーブの仕様<span class="collapse-mark" aria-hidden="true">▸</span></h2>
-        <h3>サーブする選手</h3>
-        <ul>
-          <li>サーブできる選手は選択可能です。操作パネルの「サーブする選手」で切り替えられます（サーブの途中・飛行中などに切り替えると、そのサーブは取り消されて選択した選手のサーブ待ちに戻ります）。</li>
-          <li>立ち位置（x=<b>50</b>、h=<b>0</b>、z=<b>270.6</b>）・狙い・ミス率などの仕様は同じで、違うのは絵（シート）・表示倍率・打点・構えのボールの位置です。</li>
-        </ul>
-        <h3>サーブの種類と狙い</h3>
-        <ul>
-          <li>狙い：通常サーブはネットから <b>285〜392</b> 単位先。奥行きは中央 <b>±319.8</b>。落下点は打つ瞬間に決まり、ボールは重力 <b>0.21</b> の放物線でそこへ飛びます（ネットに当たると予定どおりには落ちません）。</li>
-          <li>ミス率：よわい <b>13%</b>／ふつう <b>7%</b>／つよい <b>3.5%</b>。ミスの内訳は45%がロング（ネットから425〜475単位先）、40%がネット方向への短い球、15%がサイドです。</li>
-          <li>サイドアウト：ミスの15%はサイドの球で、落下点の奥行きはサイドラインの外 <b>|z| = 430.5〜512.5</b>（符号はランダム）に決まり、x方向は通常の狙いの範囲（ネットから285〜392単位先）のままです。着地時に「アウト（サイド）」と判定され、集計ではアウトに含まれます。サイドの球はアンテナの判定から除いているため、ネットを横切る時点でアンテナ外にはならず、着地でサイドアウトになります（z は、ネットを通る瞬間が最大で約418、判定に使う通過直後の値が最大で約422で、サイドラインを少し超える場合があります）。</li>
-        </ul>
-        <h3>ボールの飛行時間と時間の基準</h3>
-        <ul>
-          <li>飛行時間：通常 約<b>1.03〜1.17</b>秒。</li>
-          <li>時間の基準：<b>60FPS</b>。速度・重力・タイミングなどの数値はすべて1フレーム（60分の1秒）単位のフレーム基準です。</li>
-        </ul>
-        <h3>シート構成</h3>
-        <ul>
-          <li>シート構成：サーブ用シートは <b>1280 px × 512 px</b> で、通常サーブ4コマの1行だけです。1コマは <b>320 px × 512 px</b>・足元アンカーは（<b>160 px, 504 px</b>）に統一しました。描画の倍率は換算（<b>3.516</b> px＝1単位）に合わせて調整してあり、画面上の見た目の大きさと単位で表した数値は変わりません。プログラムは全コマ共通の切り出し矩形とアンカーを使います。</li>
-        </ul>
-        <figure class="sheet-fig">
-          <h4>赤5番</h4>
-          <div class="sheet-wrap">
-            <img src="assets/sprite-red5-serve.png" width="1280" height="512" loading="lazy" alt="赤5番のサーブ用シート全体。1280 px × 512 pxに通常サーブの4コマ（構え、トス、打撃、フォロースルー保持）が左から順に並んでいる。各コマの区切り枠と、各コマの足元アンカー（緑十字、y=504 px の足元ライン）も重ねて表示している。" />
-            <svg class="sheet-overlay" viewBox="0 0 1280 512" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <line class="frame-line" x1="0" y1="0" x2="0" y2="512" />
-              <line class="frame-line" x1="320" y1="0" x2="320" y2="512" />
-              <line class="frame-line" x1="640" y1="0" x2="640" y2="512" />
-              <line class="frame-line" x1="960" y1="0" x2="960" y2="512" />
-              <line class="frame-line" x1="1280" y1="0" x2="1280" y2="512" />
-              <line class="frame-line" x1="0" y1="0" x2="1280" y2="0" />
-              <line class="frame-line" x1="0" y1="512" x2="1280" y2="512" />
-              <line class="foot-line" x1="0" y1="504" x2="1280" y2="504" />
-              <g>
-                <line class="anchor-line" x1="142" y1="504" x2="178" y2="504" />
-                <line class="anchor-line" x1="160" y1="486" x2="160" y2="512" />
-                <circle class="anchor-dot" cx="160" cy="504" r="4" />
-              </g>
-              <g>
-                <line class="anchor-line" x1="462" y1="504" x2="498" y2="504" />
-                <line class="anchor-line" x1="480" y1="486" x2="480" y2="512" />
-                <circle class="anchor-dot" cx="480" cy="504" r="4" />
-              </g>
-              <g>
-                <line class="anchor-line" x1="782" y1="504" x2="818" y2="504" />
-                <line class="anchor-line" x1="800" y1="486" x2="800" y2="512" />
-                <circle class="anchor-dot" cx="800" cy="504" r="4" />
-              </g>
-              <g>
-                <line class="anchor-line" x1="1102" y1="504" x2="1138" y2="504" />
-                <line class="anchor-line" x1="1120" y1="486" x2="1120" y2="512" />
-                <circle class="anchor-dot" cx="1120" cy="504" r="4" />
-              </g>
-            </svg>
-          </div>
-          <figcaption>サーブ用シート全体（1280 px × 512 px、4コマ）。橙色の枠が1コマ（320 px × 512 px）の区切り、緑十字が各コマの足元アンカー (160 px, 504 px)、緑の破線が y=504 px の足元ラインです。</figcaption>
-        </figure>
-        <figure class="sheet-fig">
-          <h4>赤3番</h4>
-          <div class="sheet-wrap">
-            <img src="assets/sprite-red3-serve.png" width="1280" height="512" loading="lazy" alt="赤3番のサーブ用シート全体。1280 px × 512 pxに通常サーブの4コマ（構え、トス、打撃、フォロースルー保持）が左から順に並んでいる。各コマの区切り枠と、各コマの足元アンカー（緑十字、y=504 px の足元ライン）も重ねて表示している。" />
-            <svg class="sheet-overlay" viewBox="0 0 1280 512" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <line class="frame-line" x1="0" y1="0" x2="0" y2="512" />
-              <line class="frame-line" x1="320" y1="0" x2="320" y2="512" />
-              <line class="frame-line" x1="640" y1="0" x2="640" y2="512" />
-              <line class="frame-line" x1="960" y1="0" x2="960" y2="512" />
-              <line class="frame-line" x1="1280" y1="0" x2="1280" y2="512" />
-              <line class="frame-line" x1="0" y1="0" x2="1280" y2="0" />
-              <line class="frame-line" x1="0" y1="512" x2="1280" y2="512" />
-              <line class="foot-line" x1="0" y1="504" x2="1280" y2="504" />
-              <g>
-                <line class="anchor-line" x1="142" y1="504" x2="178" y2="504" />
-                <line class="anchor-line" x1="160" y1="486" x2="160" y2="512" />
-                <circle class="anchor-dot" cx="160" cy="504" r="4" />
-              </g>
-              <g>
-                <line class="anchor-line" x1="462" y1="504" x2="498" y2="504" />
-                <line class="anchor-line" x1="480" y1="486" x2="480" y2="512" />
-                <circle class="anchor-dot" cx="480" cy="504" r="4" />
-              </g>
-              <g>
-                <line class="anchor-line" x1="782" y1="504" x2="818" y2="504" />
-                <line class="anchor-line" x1="800" y1="486" x2="800" y2="512" />
-                <circle class="anchor-dot" cx="800" cy="504" r="4" />
-              </g>
-              <g>
-                <line class="anchor-line" x1="1102" y1="504" x2="1138" y2="504" />
-                <line class="anchor-line" x1="1120" y1="486" x2="1120" y2="512" />
-                <circle class="anchor-dot" cx="1120" cy="504" r="4" />
-              </g>
-            </svg>
-          </div>
-          <figcaption>サーブ用シート全体（1280 px × 512 px、4コマ）。橙色の枠が1コマ（320 px × 512 px）の区切り、緑十字が各コマの足元アンカー (160 px, 504 px)、緑の破線が y=504 px の足元ラインです。</figcaption>
-        </figure>
-        <h3>再生の流れ</h3>
-        <ul>
-          <li>再生の段階：構え→トス→打撃→フォロースルー保持→構えに戻る、の順に進みます。</li>
-          <li>各段階の長さ（60FPS基準・1倍速）は同一間隔ではなく、構え（コマ0）<b>5</b>フレーム → トス（コマ1）<b>30</b>フレーム → 打撃（コマ2）<b>7</b>フレーム → フォロースルー保持（コマ3）<b>27</b>フレーム → 構え（コマ0）に戻る、という配分です。</li>
-          <li>フォロースルーはボールの着地まで保持されるのではなく <b>27</b> フレームで終わり、ボールがまだ飛んでいる間に構えへ戻ります。</li>
-          <li>構えに戻った後の長さは固定ではなく、ボールの飛行の残り・結果表示・次の構えを通してコマ0が続きます。</li>
-        </ul>
-        <h4 class="serve-seq-title">赤5番</h4>
-        <div class="scale-ctl">
-          <span class="ctl-label">表示倍率</span>
-          <div class="seg" role="group" aria-label="赤5番のコマ表示の倍率">
-            <button type="button" data-scale-val="1" aria-pressed="true" disabled>等倍</button>
-          </div>
-          <span class="scale-note">等倍のみのため切り替えできません。</span>
-        </div>
-        <div class="serve-seq" role="group" aria-label="現行シート（赤5番）のコマを再生順に並べた図">
-          <figure>
-            <div class="seq-cel c0" role="img" aria-label="構えのコマ。両手を前で構えた赤5番の立ち姿。"></div>
-            <figcaption><b>1. 構え</b><span class="cel-no">コマ0</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel c1" role="img" aria-label="トスのコマ。腕を上げてボールをトスする赤5番。"></div>
-            <figcaption><b>2. トス</b><span class="cel-no">コマ1</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel c2" role="img" aria-label="打撃のコマ。右手を頭上に振り上げてボールを打つ赤5番。"></div>
-            <figcaption><b>3. 打撃</b><span class="cel-no">コマ2</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel c3" role="img" aria-label="フォロースルーのコマ。打ち終わって腕を下ろし、やや前傾した赤5番。"></div>
-            <figcaption><b>4. フォロースルー保持</b><span class="cel-no">コマ3</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel c0" role="img" aria-label="構えに戻ったコマ。最初の構えと同じ、両手を前で構えた赤5番の立ち姿。"></div>
-            <figcaption><b>5. 構えに戻る</b><span class="cel-no">コマ0</span></figcaption>
-          </figure>
-        </div>
-        <h4 class="serve-seq-title">赤3番</h4>
-        <div class="scale-ctl">
-          <span class="ctl-label">表示倍率</span>
-          <div class="seg" role="group" aria-label="赤3番のコマ表示の倍率" data-scale-toggle="seqRed3">
-            <button type="button" data-scale-val="1" aria-pressed="false">等倍</button>
-            <button type="button" data-scale-val="1.08" aria-pressed="true">1.08倍</button>
-          </div>
-          <span class="scale-note">足元アンカー (160 px, 504 px) を固定して切り替えます。1.08倍がゲーム表示の大きさです。</span>
-        </div>
-        <div class="serve-seq is-scaled" id="seqRed3" role="group" aria-label="赤3番のシートのコマを再生順に並べた図">
-          <figure>
-            <div class="seq-cel red3 c0" role="img" aria-label="構えのコマ。両手を前で構えた赤3番の立ち姿。"></div>
-            <figcaption><b>1. 構え</b><span class="cel-no">コマ0</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel red3 c1" role="img" aria-label="トスのコマ。腕を上げてボールをトスする赤3番。"></div>
-            <figcaption><b>2. トス</b><span class="cel-no">コマ1</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel red3 c2" role="img" aria-label="打撃のコマ。右手を頭上に振り上げてボールを打つ赤3番。"></div>
-            <figcaption><b>3. 打撃</b><span class="cel-no">コマ2</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel red3 c3" role="img" aria-label="フォロースルーのコマ。打ち終わって腕を下ろし、やや前傾した赤3番。"></div>
-            <figcaption><b>4. フォロースルー保持</b><span class="cel-no">コマ3</span></figcaption>
-          </figure>
-          <span class="seq-arrow" aria-hidden="true">→</span>
-          <figure>
-            <div class="seq-cel red3 c0" role="img" aria-label="構えに戻ったコマ。最初の構えと同じ、両手を前で構えた赤3番の立ち姿。"></div>
-            <figcaption><b>5. 構えに戻る</b><span class="cel-no">コマ0</span></figcaption>
-          </figure>
-        </div>
-        <h3>構えのボール</h3>
-        <ul>
-          <li>構えのボール：構えの絵にはボールが描かれていないため、プログラム側のボールを両手の位置に重ねて描きます。</li>
-        </ul>
-        <div class="wait-ball-grid">
-          <figure class="wait-ball-fig">
-            <h4>赤5番</h4>
-            <div class="scale-ctl">
-              <span class="ctl-label">表示倍率</span>
-              <div class="seg" role="group" aria-label="赤5番の構えのボールの構えコマ表示の倍率">
-                <button type="button" data-scale-val="1" aria-pressed="true" disabled>等倍</button>
-              </div>
-              <span class="scale-note">等倍のみのため切り替えできません</span>
-            </div>
-            <img src="assets/red5-wait-ball-check.png" width="960" height="1536" loading="lazy" alt="赤5番の構え1コマ目の印付き画像。両手の手のひらに赤い丸、構えのボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
-            <figcaption>ボールの中心（両手の中点）：セル座標 <b>(213 px, 255 px)</b>／足元アンカー <b>(160 px, 504 px)</b> から前方 <b>15.1</b>・高さ <b>70.8</b></figcaption>
-          </figure>
-          <figure class="wait-ball-fig">
-            <h4>赤3番</h4>
-            <div class="scale-ctl">
-              <span class="ctl-label">表示倍率</span>
-              <div class="seg" role="group" aria-label="赤3番の構えのボールの構えコマ表示の倍率" data-scale-toggle="waitRed3Frame">
-                <button type="button" data-scale-val="1" aria-pressed="false">等倍</button>
-                <button type="button" data-scale-val="1.08" aria-pressed="true">1.08倍</button>
-              </div>
-              <span class="scale-note">足元アンカー固定</span>
-            </div>
-            <div class="wait-scale-frame is-scaled" id="waitRed3Frame">
-              <img src="assets/red3-wait-ball-check.png" width="640" height="1024" loading="lazy" alt="赤3番の構え1コマ目の印付き画像。両手の手のひらに赤い丸、構えのボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
-            </div>
-            <figcaption id="waitRed3Caption">ボールの中心（両手の中点）：セル座標 <b data-wait-cell>(201 px, 228 px)</b>／足元アンカー <b>(160 px, 504 px)</b> から前方 <b data-wait-fwd>11.7</b>・高さ <b data-wait-h>78.6</b></figcaption>
-          </figure>
-        </div>
-        <ul class="wait-ball-legend" aria-label="印付き画像の印の意味">
-          <li><span class="mk mk-red" aria-hidden="true"></span>赤丸：両手の手のひらの中心</li>
-          <li><span class="mk mk-blue" aria-hidden="true"></span>青丸：構えのボールの中心の位置（丸は位置の印で、ボールの大きさではありません）</li>
-          <li><span class="mk mk-cross" aria-hidden="true">＋</span>緑十字：足元アンカー (160 px, 504 px)</li>
-        </ul>
-        <h3>打点</h3>
-        <ul>
-          <li>打点は、サーブを打つ瞬間に、手のひらがボールに当たる位置のことです。</li>
-          <li>打撃のコマはコマ2です（コマ番号は0始まりで、コマ0＝構え、コマ1＝トス、コマ2＝打撃、コマ3＝フォロースルー保持）。打点はコマ2の手のひらの位置で測ります。</li>
-          <li>打点の決め方：サーブは指先ではなく手のひらで打つため、打点は手のひら基準です。打撃コマの手のひらの位置をセル座標で実測し、ボール中心＝手のひらから腕の延長方向へ約 <b>8</b> セルpx（約 <b>2.3</b> 単位）先に置きます。画面で描かれるボールの半径は約28.5セルpx（ボール半径 <b>15</b> × カメラ倍率 <b>0.54</b> ≒ <b>8.1</b> 単位）あるため、打撃の瞬間はボールが手を覆う形になります。</li>
-          <li>構えの表示：構え中・戻り（ウォークバック）・着地保持が終わった後などは、通常サーブの構えコマ（コマ0）を表示します。構え中のボール描画（両手の位置にプログラムで描く）も構えコマ基準です。</li>
-        </ul>
-        <div class="wait-ball-grid">
-          <figure class="wait-ball-fig">
-            <h4>赤5番</h4>
-            <div class="scale-ctl">
-              <span class="ctl-label">表示倍率</span>
-              <div class="seg" role="group" aria-label="赤5番の打点の打撃コマ表示の倍率">
-                <button type="button" data-scale-val="1" aria-pressed="true" disabled>等倍</button>
-              </div>
-              <span class="scale-note">等倍のみのため切り替えできません</span>
-            </div>
-            <img src="assets/red5-hitpoint-check.png" width="960" height="1536" loading="lazy" alt="赤5番の打撃コマ（コマ2）の印付き画像。打つ手の手のひらに赤い丸、ボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
-            <figcaption>手のひらの中心：セル座標 <b>(117 px, 39 px)</b>／打点（ボールの中心）：足元アンカー <b>(160 px, 504 px)</b> から前方 <b>−12.2</b>・高さ <b>134.6</b></figcaption>
-          </figure>
-          <figure class="wait-ball-fig">
-            <h4>赤3番</h4>
-            <div class="scale-ctl">
-              <span class="ctl-label">表示倍率</span>
-              <div class="seg" role="group" aria-label="赤3番の打点の打撃コマ表示の倍率" data-scale-toggle="hitRed3Frame">
-                <button type="button" data-scale-val="1" aria-pressed="false">等倍</button>
-                <button type="button" data-scale-val="1.08" aria-pressed="true">1.08倍</button>
-              </div>
-              <span class="scale-note">足元アンカー固定</span>
-            </div>
-            <div class="wait-scale-frame is-scaled" id="hitRed3Frame">
-              <img src="assets/red3-hitpoint-check.png" width="640" height="1024" loading="lazy" alt="赤3番の打撃コマ（コマ2）の印付き画像。打つ手の手のひらに赤い丸、ボールの中心に青い丸、足元アンカーに緑の十字が付いている。" />
-            </div>
-            <figcaption id="hitRed3Caption">手のひらの中心：セル座標 <b data-hit-cell>(215 px, 1 px)</b>／打点（ボールの中心）：足元アンカー <b>(160 px, 504 px)</b> から前方 <b data-hit-fwd>15.7</b>・高さ <b data-hit-h>145.4</b></figcaption>
-          </figure>
-        </div>
-        <ul class="wait-ball-legend" aria-label="印付き画像の印の意味">
-          <li><span class="mk mk-red" aria-hidden="true"></span>赤丸：手のひらの中心</li>
-          <li><span class="mk mk-blue" aria-hidden="true"></span>青丸：ボールの中心の位置（丸は位置の印で、ボールの大きさではありません）</li>
-          <li><span class="mk mk-cross" aria-hidden="true">＋</span>緑十字：足元アンカー (160 px, 504 px)</li>
-        </ul>
+      <section class="panel memo" aria-label="サーブの仕様">
+        <h2><a class="spec-link" href="serve-spec.html" target="_blank" rel="noopener">サーブの仕様<span class="collapse-mark" aria-hidden="true">↗</span></a></h2>
       </section>
 
       <section class="panel memo collapsible is-collapsed" aria-label="レシーブ仕様メモ">
@@ -1436,6 +949,11 @@ function placeHeldBall(){
   ball.h = player.h + ho.h;
   ball.z = player.z;
 }
+var serveMiss = "";   // "net" / "long" / "side" when this serve is missed on purpose
+var MISS_NAMES = { net:"ネット", long:"ロング", side:"サイド" };
+function serveName(){
+  return serveMiss ? "通常サーブ（わざとミス：" + MISS_NAMES[serveMiss] + "）" : "通常サーブ";
+}
 function startToss(){
   phase = "toss";
   tossT = 0;
@@ -1448,7 +966,7 @@ function startToss(){
   apexH = player.h + holdOffset().h;
   player.x = SERVE_X; player.h = 0; player.vy = 0; player.grounded = true;
   placeHeldBall();
-  setStatus("通常サーブ — トス", "");
+  setStatus(serveName() + " — トス", "");
 }
 function updateToss(dt){
   tossT += dt;
@@ -1482,27 +1000,29 @@ function executeHit(){
   ball.h = nc.h;
   ball.trail.length = 0;
   var d = DIFFS[diffKey];
-  var err = chance(d.serveErr);
+  var err = serveMiss !== "" || chance(d.serveErr);
   var tz = rand(-319.8, 319.8);
   var tx = NET_X + rand(285, 392);
   var errKind = "";
   if(err){
     var rollN = Math.random();
+    if(serveMiss) rollN = { long:0, net:0.5, side:0.9 }[serveMiss];   // pick that branch below
     if(rollN < 0.45){ tx = NET_X + rand(425, 475); tz = rand(-369, 369); errKind = "long"; }
     else if(rollN < 0.85){ tx = NET_X + rand(120, 200); errKind = "net"; }
     else { tz = (Math.random() < 0.5 ? -1 : 1) * rand(430.5, 512.5); errKind = "side"; }
   }
-  var T = rand(62, 70);
+  var T = Math.floor(rand(62, 71));   // whole frames 62-70, so the ball lands on the planned spot
   sendToLanding(tx, tz, T);
   planned = { x:tx, z:tz, T:T, errKind:errKind };
   phase = "flight";
   flightT = 0; apexH = ball.h; netCrossH = null; crossedNet = false;
   resultInfo = null;
-  setStatus("通常サーブ — 飛行中", "");
+  setStatus(serveName() + " — 飛行中", "");
 }
-function doServe(){
+function doServe(miss){
   if(paused || phase !== "ready") return;
   pushSnapshot();
+  serveMiss = miss || "";
   startToss();
 }
 function judgeLanding(){
@@ -1575,6 +1095,32 @@ function updatePlayer(dt){
   }
   if(hitAge >= 0) hitAge += dt;
 }
+/* Bounce b off the net if it is touching it; same simplified test as the
+   prototype. Shared by the live ball and the landing prediction. */
+function netContact(b){
+  var ndx = b.x - clamp(b.x, NET_X - 5, NET_X + 5);
+  var ndh = b.h - clamp(b.h, 0, NET_H);
+  if(ndx*ndx + ndh*ndh >= BALL_R*BALL_R) return false;
+  if(b.h > NET_H + 4 && b.vy < 0 && Math.abs(b.x - NET_X) < 12){
+    b.h = NET_H + BALL_R; b.vy = Math.abs(b.vy) * 0.42;
+  } else {
+    var side = b.x < NET_X ? -1 : 1;
+    b.x = NET_X + side * (5 + BALL_R);
+    b.vx = side * Math.abs(b.vx) * 0.36;
+    b.vy *= 0.8;
+  }
+  return true;
+}
+/* Run the same one-frame flight steps ahead until the ball reaches the
+   ground, so the result matches where the live ball will land. */
+function predictLanding(from){
+  var b = { x:from.x, h:from.h, z:from.z, vx:from.vx, vy:from.vy, vz:from.vz };
+  for(var i = 0; i < 600 && b.h > BALL_R; i++){
+    b.vy -= BALL_G; b.x += b.vx; b.h += b.vy; b.z += b.vz;
+    netContact(b);
+  }
+  return { x:b.x, z:b.z, errKind:"", afterNet:true };
+}
 function updateBall(dt){
   if(phase === "toss"){ updateToss(dt); return; }
   if(ball.held){ placeHeldBall(); return; }
@@ -1595,7 +1141,7 @@ function updateBall(dt){
       /* Side-miss balls are decided to land at |tz| 430.5-512.5, but z
          moves linearly from the server's 270.6 toward tz, so at the net
          (roughly halfway) z is still around 410: at most about 418 at
-         the net plane, 422 on the first frame past it (tested here).
+         the net plane, 421 on the first frame past it (tested here).
          They must be judged as side-out at landing, not antenna-out,
          so planned side balls are exempt from this check. */
       if(!(planned && planned.errKind === "side") &&
@@ -1605,24 +1151,14 @@ function updateBall(dt){
         return;
       }
     }
-    /* net collision, same simplified test as the prototype */
-    var nx = clamp(ball.x, NET_X - 5, NET_X + 5);
-    var nh = clamp(ball.h, 0, NET_H);
-    var ndx = ball.x - nx, ndh = ball.h - nh;
-    if(ndx*ndx + ndh*ndh < BALL_R*BALL_R){
-      if(ball.h > NET_H + 4 && ball.vy < 0 && Math.abs(ball.x - NET_X) < 12){
-        ball.h = NET_H + BALL_R; ball.vy = Math.abs(ball.vy) * 0.42;
-        ball.hitNet = true; planned = null;
-        sfx.net();
-      } else {
-        var side = ball.x < NET_X ? -1 : 1;
-        ball.x = NET_X + side * (5 + BALL_R);
-        ball.vx = side * Math.abs(ball.vx) * 0.36;
-        ball.vy *= 0.8;
-        ball.hitNet = true;
-        sfx.net();
-        planned = null;
-      }
+    if(netContact(ball)){
+      ball.hitNet = true;
+      sfx.net();
+      /* the spot decided at contact no longer holds: move the mark to
+         where the ball will come down now */
+      var kind = planned ? planned.errKind : "";
+      planned = predictLanding(ball);
+      planned.errKind = kind;   // the antenna check still has to know a side serve
     }
     if(ball.h <= BALL_R){
       ball.h = BALL_R;
@@ -1684,9 +1220,9 @@ function syncStatusBand(){
   if(phase === "ready"){
     setStatus("サーブ待ち", autoRepeat ? "自動で繰り返します。" : "「サーブする」を押してください。");
   } else if(phase === "toss"){
-    setStatus("通常サーブ — トス", "");
+    setStatus(serveName() + " — トス", "");
   } else if(phase === "flight"){
-    setStatus("通常サーブ — 飛行中", "");
+    setStatus(serveName() + " — 飛行中", "");
   } else if(resultInfo){
     setStatus(resultInfo.label, resultInfo.sub);
     if(phase === "walkback") $("statusMain").className = "result-" + resultInfo.kind;
@@ -1694,6 +1230,7 @@ function syncStatusBand(){
 }
 function updateServeBtn(){
   $("serveBtn").disabled = paused || phase !== "ready";
+  document.querySelectorAll("[data-miss]").forEach(function(b){ b.disabled = paused || phase !== "ready"; });
 }
 function fmt(v, digits){ return v == null ? "—" : v.toFixed(digits); }
 function syncReadout(){
@@ -1717,9 +1254,12 @@ function syncReadout(){
   $("roApex").textContent = phase === "ready" ? "—" : fmt(apexH, 0);
   $("roNet").textContent = netCrossH == null ? "—"
     : fmt(netCrossH, 0) + "（上端から +" + fmt(netCrossH - NET_H, 0) + "）";
-  if(phase === "flight" && planned)
-    $("roLand").textContent = "予定：ネットから " + Math.round(planned.x - NET_X) +
-      " 単位（約 " + ((planned.x - NET_X) * 9 / 410).toFixed(1) + " m）";
+  if(phase === "flight" && planned){
+    var pd = planned.x - NET_X;
+    $("roLand").textContent = (planned.afterNet ? "ネット後の予定：" : "予定：") +
+      "ネットから" + (pd < 0 ? "手前 " : " ") + Math.round(Math.abs(pd)) +
+      " 単位（約 " + (Math.abs(pd) * 9 / 410).toFixed(1) + " m）";
+  }
   else if(phase === "down" || phase === "walkback" || phase === "ready" && stats.total > 0 && resultInfo)
     $("roLand").textContent = resultInfo && resultInfo.kind !== "net" && resultInfo.landX != null
       ? "ネットから " + Math.round(resultInfo.landX - NET_X) + " 単位（約 " +
@@ -1778,6 +1318,11 @@ if(reduceMotion){
   });
 }
 $("serveBtn").addEventListener("click", function(){ doServe(); updateServeBtn(); this.blur(); });
+document.querySelectorAll("[data-miss]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    doServe(btn.getAttribute("data-miss")); updateServeBtn(); btn.blur();
+  });
+});
 function syncPauseBtn(){
   var b = $("pauseBtn");
   b.textContent = paused ? "再開する" : "一時停止";
@@ -1835,7 +1380,7 @@ function snapshotState(){
     planned: copyState(planned),
     resultInfo: copyState(resultInfo),
     flightT: flightT, apexH: apexH, netCrossH: netCrossH, crossedNet: crossedNet,
-    downT: downT, autoT: autoT, tossT: tossT, hitAge: hitAge,
+    downT: downT, autoT: autoT, tossT: tossT, hitAge: hitAge, serveMiss: serveMiss,
     stats: Object.assign({}, stats),
     viewMode: viewMode, viewZoom: viewZoom, viewPanX: viewPanX, viewPanY: viewPanY,
     statusMain: $("statusMain").textContent, statusCls: $("statusMain").className,
@@ -1852,7 +1397,7 @@ function restoreState(s){
   planned = copyState(s.planned);
   resultInfo = copyState(s.resultInfo);
   flightT = s.flightT; apexH = s.apexH; netCrossH = s.netCrossH; crossedNet = s.crossedNet;
-  downT = s.downT; autoT = s.autoT; tossT = s.tossT; hitAge = s.hitAge;
+  downT = s.downT; autoT = s.autoT; tossT = s.tossT; hitAge = s.hitAge; serveMiss = s.serveMiss;
   if(s.viewMode === viewMode){ viewZoom = s.viewZoom; viewPanX = s.viewPanX; viewPanY = s.viewPanY; }
   else updateCamera(1000);   // view was switched since: jump to this frame's framing
   stats.total = s.stats.total; stats.inC = s.stats.inC;
@@ -2012,69 +1557,6 @@ function frame(ts){
   updateServeBtn();
 }
 requestAnimationFrame(frame);
-})();
-</script>
-<script>
-(function(){
-  "use strict";
-  /* Display-scale toggles for red 3 (the only non-1x player):
-     switch the serve-sequence cels and the marked stance image
-     between 1x and the in-game 1.08x, keeping the foot anchor
-     (160,504) fixed via the CSS above. Display only — the serve
-     simulation itself is untouched. Default is 1.08x (the non-1x
-     scale, matching the in-game display). */
-  var WAIT_RED3_VALUES = {
-    "1":    { cell:"(198 px, 248 px)", fwd:"10.8", h:"72.8" },
-    "1.08": { cell:"(201 px, 228 px)", fwd:"11.7", h:"78.6" }
-  };
-  function syncWaitRed3Caption(scaleVal){
-    var cap = document.getElementById("waitRed3Caption");
-    if(!cap) return;
-    var v = WAIT_RED3_VALUES[scaleVal] || WAIT_RED3_VALUES["1.08"];
-    var cellEl = cap.querySelector("[data-wait-cell]");
-    var fwdEl = cap.querySelector("[data-wait-fwd]");
-    var hEl = cap.querySelector("[data-wait-h]");
-    if(cellEl) cellEl.textContent = v.cell;
-    if(fwdEl) fwdEl.textContent = v.fwd;
-    if(hEl) hEl.textContent = v.h;
-  }
-  /* Red 3 hit-point (contact cel, frame 2) caption values. The 1x
-     palm center is cel (211,38) with contact +14.5 / h 134.8; the
-     1.08x cell is the same point rescaled about the foot anchor
-     (160,504) — (215,1) — and the contact is the in-game display
-     value +15.7 / h 145.4. */
-  var HIT_RED3_VALUES = {
-    "1":    { cell:"(211 px, 38 px)", fwd:"14.5", h:"134.8" },
-    "1.08": { cell:"(215 px, 1 px)", fwd:"15.7", h:"145.4" }
-  };
-  function syncHitRed3Caption(scaleVal){
-    var cap = document.getElementById("hitRed3Caption");
-    if(!cap) return;
-    var v = HIT_RED3_VALUES[scaleVal] || HIT_RED3_VALUES["1.08"];
-    var cellEl = cap.querySelector("[data-hit-cell]");
-    var fwdEl = cap.querySelector("[data-hit-fwd]");
-    var hEl = cap.querySelector("[data-hit-h]");
-    if(cellEl) cellEl.textContent = v.cell;
-    if(fwdEl) fwdEl.textContent = v.fwd;
-    if(hEl) hEl.textContent = v.h;
-  }
-  document.querySelectorAll("[data-scale-toggle]").forEach(function(group){
-    var targetId = group.getAttribute("data-scale-toggle");
-    var target = document.getElementById(targetId);
-    if(!target) return;
-    group.querySelectorAll("[data-scale-val]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        group.querySelectorAll("[data-scale-val]").forEach(function(x){
-          x.setAttribute("aria-pressed", String(x === btn));
-        });
-        var val = btn.getAttribute("data-scale-val");
-        target.classList.toggle("is-scaled", val === "1.08");
-        if(targetId === "waitRed3Frame") syncWaitRed3Caption(val);
-        if(targetId === "hitRed3Frame") syncHitRed3Caption(val);
-        btn.blur();
-      });
-    });
-  });
 })();
 </script>
 <script>

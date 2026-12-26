@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>座標の仕様</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#edf1f7; --panel:#ffffff; --panel2:#f4f7fc;
+        --ink:#17263f; --muted:#5a6c88; --line:#d3dce9;
+        --blue:#2563eb; --blue-ink:#ffffff;
+        --amber:#d97706; --amber-soft:rgba(217,119,6,.14);
+        --chip:#e7edf6; --chip-ink:#2b3d5c;
+        --good:#15803d; --bad:#dc2626; --net:#b45309;
+        --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0a1120; --panel:#121e36; --panel2:#0e1830;
+          --ink:#e9effc; --muted:#9db0d0; --line:#27395e;
+          --blue:#3b82f6; --blue-ink:#ffffff;
+          --amber:#fbbf24; --amber-soft:rgba(251,191,36,.16);
+          --chip:#1b2a4a; --chip-ink:#dbe6fa;
+          --good:#4ade80; --bad:#f87171; --net:#fbbf24;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Zen Kaku Gothic New", system-ui, sans-serif;
+        line-height:1.6;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:18px 16px 40px; }
+      h1{
+        font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800;
+        font-size:1.45rem; margin:2px 0 4px; letter-spacing:.02em;
+      }
+      .lead{ margin:0 0 14px; color:var(--muted); font-size:.95rem; }
+      .lead b{ color:var(--ink); }
+
+      .panel{
+        background:var(--panel); border:1px solid var(--line);
+        border-radius:14px; padding:14px 16px; margin-top:14px;
+      }
+      h2{
+        font-family:"M PLUS Rounded 1c", sans-serif; font-size:1.02rem; font-weight:800;
+        margin:0 0 4px;
+      }
+      .note{ color:var(--muted); font-size:.88rem; margin:0 0 10px; }
+
+      .memo{ font-size:.9rem; }
+      .memo ul{ margin:6px 0 0; padding-left:1.25em; }
+      .memo li{ margin-bottom:5px; }
+      .memo b{ font-family:var(--mono); font-weight:700; }
+      .memo h3{
+        font-family:"M PLUS Rounded 1c", sans-serif; font-size:.92rem; font-weight:800;
+        margin:14px 0 2px;
+      }
+      .memo h3:first-of-type{ margin-top:8px; }
+      a{ color:var(--blue); }
+      .coord-fig{ margin:10px 0 4px; }
+      .coord-fig svg{
+        display:block; width:100%; height:auto;
+        background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+      }
+      .coord-fig figcaption{ font-size:.86rem; color:var(--muted); margin:0 0 6px; }
+      .coord-fig text{ font-family:"Zen Kaku Gothic New", system-ui, sans-serif; }
+      .coord-fig .t-ink{ fill:var(--ink); font-weight:700; }
+      .coord-fig .t-mut{ fill:var(--muted); }
+      .coord-fig .t-acc{ fill:var(--amber); font-weight:800; }
+      .coord-fig .ln-axis{ stroke:var(--muted); stroke-width:2; }
+      .coord-fig .ln-dash{ stroke:var(--amber); stroke-width:1.6; stroke-dasharray:5 4; }
+      .coord-fig .ln-top{ stroke:var(--line); stroke-width:1.4; stroke-dasharray:4 4; }
+      .coord-fig .ln-ground{ stroke:var(--ink); stroke-width:3; }
+      .coord-fig .ln-net{ stroke:var(--ink); stroke-width:3; }
+      .coord-fig .ln-mesh{ stroke:var(--muted); stroke-width:1.2; }
+      .coord-fig .arrow{ fill:var(--muted); }
+      .coord-fig .ball-c{ fill:var(--panel); stroke:var(--ink); stroke-width:2; }
+      .coord-fig .court-fill{ fill:var(--amber); opacity:.30; }
+      .coord-fig .ln-dim{ stroke:var(--muted); stroke-width:1.4; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>座標の仕様</h1>
+      <p><a href="index.html">← サーブ・レシーブ確認を開く</a></p>
+
+      <section class="panel memo" aria-label="座標の仕様">
+        <ul>
+          <li>座標：xは左エンドライン <b>70</b>・ネット <b>480</b>・右エンドライン <b>890</b>（ネット〜エンドライン410単位＝9m、1単位≒2.2cm）。サーバーはエンドラインの20単位後方、ネットから <b>430</b> 単位の位置に立ちます。</li>
+          <li>高さ h：地面を <b>0</b> として上向きが正です（下の図）。選手の足元は <b>h=0</b>、ネットのてっぺんは <b>h=134</b> です。内部の保持もこの h で行い、x・z と同じ単位で表します。</li>
+          <li>z（奥行き）：コートを上から見たときの奥行きです。xと同じ単位で表し、奥のサイドラインが <b>z=−410</b>、コート中央が <b>z=0</b>、手前のサイドラインが <b>z=+410</b> です（下の図）。サーバー（赤5番・赤3番共通）の立ち位置・トス・打点は <b>z=270.6</b> 固定で、落下予定点の奥行きは通常 <b>±319.8</b> 以内、ロングミスのときは <b>±369</b> まで広がり、サイドミスのときはサイドラインの外 <b>|z| = 430.5〜512.5</b> に決まります。</li>
+          <li>vy（上下速度）：ボールの上下の速度で、単位は <b>単位／フレーム</b>（60FPS基準）です。hが上向き正のため、<b>正が上昇・負が下降</b> です。打った後は毎フレーム重力 <b>0.21</b> が vy から引かれるので、vyは打撃時の正の値から減り続け、頂点で <b>0</b> を通り、落下時は負の値になります（下の図）。目安は通常サーブが打撃時 約<b>+4.4〜+5.6</b> → 落下時 約<b>−7.6〜−9.2</b> です（ネットに触れない球は約−8.4〜−9.2）。</li>
+        </ul>
+        <figure class="coord-fig">
+          <figcaption>同じくコートを横から見た模式図で、横方向の位置 x の数え方です。xは左から右へ増え、左エンドラインが 70、ネットが 480、右エンドラインが 890 で、コートの幅は 820 単位です。サーバーは左エンドラインの20単位後方（x=50）、ネットから 430 単位の位置に立ちます。左端の x=0 が内部座標の原点で、座標の右端は x=960 です。</figcaption>
+          <svg viewBox="0 0 560 220" role="img" aria-label="コートを横から見た模式図。x軸は左から右へ増え、左エンドラインがx=70、ネットがx=480、右エンドラインがx=890で、コートの幅は820単位。ネットからエンドラインまでは410単位であることを示す。内部座標の原点x=0と、右端のx=960の位置も示す。">
+            <line class="ln-dim" x1="280" y1="26" x2="500" y2="26" />
+            <line class="ln-dim" x1="280" y1="20" x2="280" y2="32" />
+            <line class="ln-dim" x1="500" y1="20" x2="500" y2="32" />
+            <text class="t-mut" x="390" y="16" font-size="12.5" text-anchor="middle">ネット〜エンドライン 410単位（＝9m）</text>
+            <text class="t-ink" x="280" y="54" font-size="14" text-anchor="middle">ネット</text>
+            <line class="ln-mesh" x1="266" y1="76" x2="294" y2="76" />
+            <line class="ln-mesh" x1="266" y1="88" x2="294" y2="88" />
+            <line class="ln-mesh" x1="266" y1="100" x2="294" y2="100" />
+            <line class="ln-mesh" x1="266" y1="112" x2="294" y2="112" />
+            <line class="ln-net" x1="280" y1="126" x2="280" y2="64" />
+            <line class="ln-net" x1="264" y1="64" x2="296" y2="64" />
+            <text class="t-ink" x="60" y="96" font-size="13" text-anchor="middle">左エンドライン</text>
+            <text class="t-ink" x="500" y="96" font-size="13" text-anchor="middle">右エンドライン</text>
+            <rect class="court-fill" x="60" y="118" width="440" height="8" />
+            <line class="ln-ground" x1="14" y1="126" x2="546" y2="126" />
+            <text class="t-mut" x="288" y="148" font-size="12.5" text-anchor="middle">x軸（左から右へ増える）</text>
+            <text class="t-mut" x="22" y="148" font-size="12" text-anchor="middle">原点</text>
+            <text class="t-ink" x="533" y="148" font-size="12.5" text-anchor="middle">x = 960</text>
+            <line class="ln-axis" x1="22" y1="158" x2="518" y2="158" />
+            <polygon class="arrow" points="510,151 510,165 524,158" />
+            <line class="ln-dim" x1="22" y1="151" x2="22" y2="165" />
+            <line class="ln-dim" x1="533" y1="151" x2="533" y2="165" />
+            <text class="t-acc" x="22" y="178" font-size="13" text-anchor="middle">x = 0</text>
+            <text class="t-ink" x="60" y="178" font-size="13" text-anchor="middle">x = 70</text>
+            <text class="t-ink" x="280" y="178" font-size="13" text-anchor="middle">x = 480</text>
+            <text class="t-ink" x="500" y="178" font-size="13" text-anchor="middle">x = 890</text>
+            <line class="ln-dim" x1="60" y1="196" x2="500" y2="196" />
+            <polygon class="arrow" points="68,190 68,202 56,196" />
+            <polygon class="arrow" points="492,190 492,202 504,196" />
+            <text class="t-acc" x="280" y="214" font-size="14" text-anchor="middle">コートの幅 820単位</text>
+          </svg>
+        </figure>
+        <figure class="coord-fig">
+          <figcaption>コートを横から見た模式図です。高さは地面を 0 として上向きに測る h で表し、内部でもこの h のまま保持します。たとえばネット上端は h=134、地面すれすれのボール中心は h=15 になります。打点などの「高さ」はすべてこの h です。</figcaption>
+          <svg viewBox="0 0 560 320" role="img" aria-label="コート側面の模式図。高さhは地面を0として上向きに測り、ネット上端はh=134、地面すれすれのボール中心はh=15の例を示す。">
+            <line class="ln-dash" x1="70" y1="188" x2="505" y2="188" />
+            <line class="ln-dash" x1="70" y1="243" x2="505" y2="243" />
+            <line class="ln-axis" x1="505" y1="250" x2="505" y2="34" />
+            <polygon class="arrow" points="498,42 512,42 505,28" />
+            <line class="ln-ground" x1="30" y1="250" x2="540" y2="250" />
+            <line class="ln-mesh" x1="290" y1="200" x2="310" y2="200" />
+            <line class="ln-mesh" x1="290" y1="212" x2="310" y2="212" />
+            <line class="ln-mesh" x1="290" y1="224" x2="310" y2="224" />
+            <line class="ln-mesh" x1="290" y1="236" x2="310" y2="236" />
+            <line class="ln-net" x1="300" y1="250" x2="300" y2="188" />
+            <line class="ln-net" x1="284" y1="188" x2="316" y2="188" />
+            <circle class="ball-c" cx="390" cy="243" r="9" />
+            <text class="t-mut" x="542" y="100" font-size="13" text-anchor="middle" transform="rotate(-90 542 100)">h軸（地面から上向き）</text>
+            <text class="t-ink" x="300" y="172" font-size="14" text-anchor="middle">ネット上端</text>
+            <text class="t-ink" x="513" y="184" font-size="13">h = 134</text>
+            <text class="t-ink" x="513" y="239" font-size="13">h = 15</text>
+            <text class="t-mut" x="513" y="268" font-size="12.5">h = 0</text>
+            <text class="t-mut" x="34" y="272" font-size="12.5">地面（コートの床面）</text>
+            <text class="t-ink" x="392" y="214" font-size="13.5" text-anchor="middle">ボール中心 h = 15</text>
+            <text class="t-acc" x="287" y="298" font-size="16" text-anchor="middle">高さ h（地面 = 0、上向きが正）</text>
+          </svg>
+        </figure>
+        <figure class="coord-fig">
+          <figcaption>コートを上から見た模式図で、奥行き z の数え方です。zはxと同じ単位で表し、奥のサイドラインが −410、中央が 0、手前のサイドラインが +410 です。サーバー（赤5番・赤3番共通）は手前寄りの z=270.6 に固定で立ち、トス・打点も同じ z です。落下予定点の奥行きは通常 ±319.8 以内で決まり、ロングミスのときは ±369 まで広がり、サイドミスのときはサイドラインの外 |z| = 430.5〜512.5 になります。コート内かどうかの判定も |z| ≤ 410 で行います。</figcaption>
+          <svg viewBox="0 0 560 300" role="img" aria-label="コートを上から見た模式図。奥行きzは奥のサイドラインがマイナス410、中央が0、手前のサイドラインがプラス410。サーバーはzイコール270.6の位置に立ち、落下予定点は通常プラス・マイナス319.8以内、ロングミス時はプラス・マイナス369まで広がり、サイドミス時はサイドラインの外430.5から512.5になることを示す。">
+            <rect class="court-fill" x="70" y="72" width="420" height="145" />
+            <rect x="70" y="52" width="420" height="185" fill="none" class="ln-dim" />
+            <line class="ln-dash" x1="70" y1="62" x2="490" y2="62" />
+            <line class="ln-dash" x1="70" y1="227" x2="490" y2="227" />
+            <line class="ln-top" x1="70" y1="145" x2="490" y2="145" />
+            <line class="ln-net" x1="280" y1="52" x2="280" y2="237" />
+            <line class="ln-net" x1="264" y1="52" x2="296" y2="52" />
+            <line class="ln-net" x1="264" y1="237" x2="296" y2="237" />
+            <line class="ln-ground" x1="70" y1="52" x2="490" y2="52" />
+            <line class="ln-ground" x1="70" y1="237" x2="490" y2="237" />
+            <line class="ln-dim" x1="70" y1="52" x2="70" y2="237" />
+            <line class="ln-dim" x1="490" y1="52" x2="490" y2="237" />
+            <circle class="t-acc" cx="52" cy="206" r="7" />
+            <circle class="ball-c" cx="430" cy="175" r="8" />
+            <text class="t-ink" x="280" y="20" font-size="13" text-anchor="middle">ネット（x = 480）</text>
+            <text class="t-mut" x="70" y="20" font-size="12">左エンドライン</text>
+            <text class="t-mut" x="490" y="20" font-size="12" text-anchor="end">右エンドライン</text>
+            <text class="t-ink" x="62" y="48" font-size="12.5" text-anchor="end">z = −410</text>
+            <text class="t-mut" x="62" y="65" font-size="11.5" text-anchor="end">−369</text>
+            <text class="t-mut" x="62" y="80" font-size="11.5" text-anchor="end">−319.8</text>
+            <text class="t-ink" x="62" y="149" font-size="12.5" text-anchor="end">z = 0</text>
+            <text class="t-mut" x="62" y="225" font-size="11.5" text-anchor="end">+319.8</text>
+            <text class="t-mut" x="62" y="238" font-size="11.5" text-anchor="end">+369</text>
+            <text class="t-ink" x="62" y="254" font-size="12.5" text-anchor="end">z = +410</text>
+            <text class="t-mut" x="150" y="42" font-size="12">奥のサイドライン</text>
+            <text class="t-mut" x="150" y="262" font-size="12">手前のサイドライン</text>
+            <text class="t-mut" x="350" y="137" font-size="11.5">中央 z = 0</text>
+            <text class="t-ink" x="78" y="210" font-size="12.5" text-anchor="start">サーバー z = 270.6</text>
+            <text class="t-mut" x="430" y="160" font-size="11.5" text-anchor="middle">落下予定点の例</text>
+            <line class="ln-axis" x1="522" y1="52" x2="522" y2="229" />
+            <polygon class="arrow" points="515,221 529,221 522,235" />
+            <text class="t-mut" x="542" y="145" font-size="12.5" text-anchor="middle" transform="rotate(-90 542 145)">z軸（奥 −410 → 手前 +410）</text>
+            <text class="t-acc" x="280" y="288" font-size="12.5" text-anchor="middle">落下予定点は通常 ±319.8 以内／ロング ±369／サイド |z| 430.5〜512.5</text>
+          </svg>
+        </figure>
+        <figure class="coord-fig">
+          <figcaption>ボールの軌道を横から見た模式図で、上下速度 vy の符号と変化です。単位は単位／フレームで、hが上向き正のため正が上昇、負が下降です。打撃時に正だった vy は、毎フレーム重力 0.21 が引かれて減り続け、頂点で 0 を通り、落下時は負の大きな値になります。</figcaption>
+          <svg viewBox="0 0 560 310" role="img" aria-label="ボールの軌道を横から見た模式図。上下速度vyは打撃時に正で上昇し、毎フレーム重力0.21が引かれて減り、頂点で0になり、落下時は負になる。通常サーブは打撃時約プラス4.4からプラス5.6、落下時約マイナス7.6からマイナス9.2であることを示す。">
+            <path d="M 88 168 Q 280 10 462 228" fill="none" class="ln-dash" />
+            <line class="ln-ground" x1="30" y1="244" x2="530" y2="244" />
+            <line class="ln-mesh" x1="266" y1="196" x2="294" y2="196" />
+            <line class="ln-mesh" x1="266" y1="208" x2="294" y2="208" />
+            <line class="ln-mesh" x1="266" y1="220" x2="294" y2="220" />
+            <line class="ln-mesh" x1="266" y1="232" x2="294" y2="232" />
+            <line class="ln-net" x1="280" y1="244" x2="280" y2="184" />
+            <line class="ln-net" x1="264" y1="184" x2="296" y2="184" />
+            <text class="t-mut" x="280" y="168" font-size="12.5" text-anchor="middle">ネット</text>
+            <text class="t-mut" x="34" y="264" font-size="12.5">地面</text>
+            <circle class="ball-c" cx="88" cy="168" r="9" />
+            <circle class="ball-c" cx="280" cy="104" r="9" />
+            <circle class="ball-c" cx="462" cy="228" r="9" />
+            <line class="ln-axis" x1="88" y1="150" x2="88" y2="104" />
+            <polygon class="arrow" points="81,112 95,112 88,98" />
+            <line class="ln-axis" x1="462" y1="188" x2="462" y2="204" />
+            <polygon class="arrow" points="455,197 469,197 462,210" />
+            <text class="t-ink" x="88" y="88" font-size="13.5" text-anchor="middle">打撃</text>
+            <text class="t-acc" x="88" y="52" font-size="12.5" text-anchor="middle">vy 正 ＝ 上昇</text>
+            <text class="t-mut" x="30" y="205" font-size="12">通常 約+4.4〜+5.6</text>
+            <text class="t-ink" x="280" y="78" font-size="13.5" text-anchor="middle">頂点</text>
+            <text class="t-acc" x="280" y="132" font-size="12.5" text-anchor="middle">vy ≒ 0</text>
+            <text class="t-ink" x="462" y="160" font-size="13.5" text-anchor="middle">落下</text>
+            <text class="t-acc" x="462" y="178" font-size="12.5" text-anchor="middle">vy 負 ＝ 下降</text>
+            <text class="t-mut" x="462" y="268" font-size="12" text-anchor="middle">通常 約−7.6〜−9.2</text>
+            <text class="t-ink" x="425" y="52" font-size="12.5" text-anchor="middle">毎フレーム vy に −0.21（重力）</text>
+            <text class="t-mut" x="425" y="70" font-size="11.5" text-anchor="middle">→ vy は減り続ける</text>
+          </svg>
+        </figure>
+      </section>
+    </div>
+  </body>
+</html>
