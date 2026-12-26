@@ -522,7 +522,7 @@
         <ul>
           <li>狙い：通常サーブはネットから <b>285〜392</b> 単位先。奥行きは中央 <b>±319.8</b>。落下点は打つ瞬間に決まり、ボールは重力 <b>0.21</b> の放物線でそこへ飛びます（ネットに当たると予定どおりには落ちません）。</li>
           <li>ミス率：よわい <b>13%</b>／ふつう <b>7%</b>／つよい <b>3.5%</b>。ミスの内訳は45%がロング（ネットから425〜475単位先）、40%がネット方向への短い球、15%がサイドです。</li>
-          <li>サイドアウト：ミスの15%はサイドの球で、落下点の奥行きはサイドラインの外 <b>|z| = 430.5〜512.5</b>（符号はランダム）に決まり、x方向は通常の狙いの範囲（ネットから285〜392単位先）のままです。着地時に「アウト（サイド）」と判定され、集計ではアウトに含まれます。サイドの球はアンテナの判定から除いているため、ネットを横切る時点でアンテナ外にはならず（その時点の z は最大でも約418で、サイドラインを少し超える場合があります）、着地でサイドアウトになります。</li>
+          <li>サイドアウト：ミスの15%はサイドの球で、落下点の奥行きはサイドラインの外 <b>|z| = 430.5〜512.5</b>（符号はランダム）に決まり、x方向は通常の狙いの範囲（ネットから285〜392単位先）のままです。着地時に「アウト（サイド）」と判定され、集計ではアウトに含まれます。サイドの球はアンテナの判定から除いているため、ネットを横切る時点でアンテナ外にはならず、着地でサイドアウトになります（z は、ネットを通る瞬間が最大で約418、判定に使う通過直後の値が最大で約422で、サイドラインを少し超える場合があります）。</li>
         </ul>
         <h3>ボールの飛行時間と時間の基準</h3>
         <ul>
@@ -1594,10 +1594,10 @@ function updateBall(dt){
       netCrossH = ball.h;
       /* Side-miss balls are decided to land at |tz| 430.5-512.5, but z
          moves linearly from the server's 270.6 toward tz, so at the net
-         (roughly halfway) z is still around 410 — at most about
-         418 in the extreme normal-serve case. They must be judged as
-         side-out at landing, not as antenna-out here, so planned side
-         balls are exempt from this check. */
+         (roughly halfway) z is still around 410: at most about 418 at
+         the net plane, 422 on the first frame past it (tested here).
+         They must be judged as side-out at landing, not antenna-out,
+         so planned side balls are exempt from this check. */
       if(!(planned && planned.errKind === "side") &&
          Math.abs(ball.z) > 410 && ball.h > NET_H - 62){
         ball.vy = Math.abs(ball.vy) * 0.35; ball.vx *= 0.5;
